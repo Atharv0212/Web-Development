@@ -113,6 +113,7 @@ function fetchPokemon() {
                    coins -= 20;
                 }
                 add_ToPokedex(challengePokemon.name)
+                
             } else if (userStat < challengeStat) {
                 resultText += `<span style="color:red;">You lose! 50 pokecoins deducted</span>`;
                 coins -= 50;
@@ -177,6 +178,7 @@ function showpokelist(){
 }
 
 function hide_list(){
+    
   poke_list.innerHTML = `<button class="pokelistshow" onclick='showpokelist()'>Show captured Pokemon</button>`
 }
 
