@@ -1,0 +1,190 @@
+#functions
+def findindex(l,sts):
+    dictl = f"{l}line"
+    try:
+        if dictl in dictalllines:
+            dict2 = dictalllines[dictl]
+            slist = dict2.get(f"{l}_line_stations")
+            try:
+                x = slist.index(sts)
+                return x
+            except:
+                print("Station not found")
+                
+    except:
+        print("Line not found") 
+    
+
+def incomingMetro(lst,sts):
+    n = sum(lst[:sts+1]) 
+    x = n%8
+    return x  
+
+
+with open("metro_data.txt",'r') as f:
+    lst = f.readlines()
+
+#Extracting Data from metro_data and converting to respective lines dictonary
+redstations = tuple(lst[2][:-1].split(","))
+redtime = tuple(map(int,lst[4][1:-2].split(",")))
+yellowstations = tuple(lst[7][:-1].split(","))
+yellowtime = tuple(map(int,lst[9][1:-2].split(",")))
+magentastations = tuple(lst[12][:-1].split(","))
+magentatime = tuple(map(int,lst[14][1:-2].split(",")))
+blueastations = tuple(lst[17][:-1].split(","))
+blueatime = tuple(map(int,lst[19][1:-2].split(",")))
+bluebstations = tuple(lst[22][:-1].split(","))
+bluebtime = tuple(map(int,lst[24][1:-2].split(",")))
+
+
+interchange = {}
+lst1 = list(lst[26].split(","))
+for i in lst1:
+    a,b = i[:-1].split("(")
+    c,d = b.split(";")
+    interchange[a] = (c,d)
+
+
+
+dictred = {}
+dictred[lst[1][:-1]] = redstations
+dictred[lst[3][:-1]] = redtime
+
+dictyellow = {}
+dictyellow[lst[6][:-1]] = yellowstations
+dictyellow[lst[8][:-1]] = yellowtime
+
+dictmagenta = {}
+dictmagenta[lst[11][:-1]] = magentastations
+dictmagenta[lst[13][:-1]] = magentatime
+
+dictbluea = {}
+dictbluea[lst[16][:-1]] = blueastations
+dictbluea[lst[18][:-1]] = blueatime
+
+dictblueb = {}
+dictblueb[lst[21][:-1]] = bluebstations
+dictblueb[lst[23][:-1]] = bluebtime
+
+dictalllines = {}
+dictalllines[lst[0][:-1]] = dictred
+dictalllines[lst[5][:-1]] = dictyellow
+dictalllines[lst[10][:-1]] = dictmagenta
+dictalllines[lst[15][:-1]] = dictbluea
+dictalllines[lst[20][:-1]] = dictblueb
+
+
+#inputing and finding index of station
+line = input("Enter line: ").strip().lower()
+station = input("Enter station name: ").strip().title()
+
+dictl = f"{line}line"
+if dictl in dictalllines:
+    dict2 = dictalllines[dictl]
+    station_list = dict2.get(f"{line}_line_stations")
+    try:
+        x = station_list.index(station)
+        
+    except:
+        print("station not found")
+else:
+    print("Line not found")
+
+try:
+    delay = incomingMetro(dict2["Approx_time_btw_stations"],x)
+    
+except:
+    pass
+
+#predicting when will metro reach
+timernhr,timernmin = map(int,input().split(":"))
+timern = timernhr*60 + timernmin
+
+n = (timern - 360)%8
+if delay>=n:
+    print(f"Metro will reach in {delay-n}min")
+else:
+    print(f"Metro will reach in {8+delay}min")
+
+#search destination
+toreachline = input("Enter Destination line: ").strip().lower()
+toreachstation = input("Enter Destination: ").strip().title()
+
+#toget optimum route
+interlst = []
+
+if toreachline == 'red':
+    interlst.append("Kashmere Gate")
+    if line == 'bluea' or line == 'blueb':
+        interlst.append("Rajiv Chowk")
+    if line == 'magenta':
+        interlst.append("Hauz Khas")
+    
+if toreachline == 'yellow':
+    if line == 'bluea' or line == 'blueb':
+        interlst.append("Rajiv Chowk")
+    if line == 'magenta':
+        interlst.append("Hauz Khas")
+    if line == 'red':
+        interlst.append("Kashmere Gate")
+if toreachline =='bluea':
+    if line == 'yellow':
+        interlst.append('Rajiv Chowk')
+    if line == 'red':
+        interlst.extend(["Kashmere Gate","Rajiv Chowk"])
+    if line == 'blueb':
+        interlst.append('Yamuna Bank')
+    if line == 'magenta':
+        if findindex('magenta',toreachstation) <= 18 and findindex('magenta',toreachstation) >= 5:
+            interlst.extend(["Hauz Khas","Rajiv Chowk"])
+        else:
+            if findindex('magenta',toreachstation) > 18:
+                interlst.extend(["Botanical Garden","Yamuna Bank"])
+            else:
+                interlst.append("Janakpuri West")
+if toreachline == 'blueb':
+    if line == 'yellow':
+        interlst.append('Rajiv Chowk')
+    if line == 'red':
+        interlst.extend(["Kashmere Gate","Rajiv Chowk"])
+    if line == 'bluea':
+        interlst.append('Yamuna Bank')
+    if line == 'magenta':
+        if findindex('magenta',toreachstation) <= 18 and findindex('magenta',toreachstation) >= 5:
+            interlst.extend(["Hauz Khas","Rajiv Chowk"])
+        else:
+            if findindex('magenta',toreachstation) > 18:
+                interlst.extend(["Botanical Garden","Yamuna Bank"])
+            else:
+                interlst.append("Janakpuri West")
+if toreachline == 'magenta':
+    if line == 'red':
+        if findindex('magenta',toreachstation) <= 5:
+            interlst.extend(["Kashmere Gate","Rajiv Chowk","Janakpuri West"])
+        else:
+            interlst.extend(["Kashmere Gate","Hauz Khas"])
+    if line == 'yellow':
+        interlst.append("Hauz Khas")
+    if line == 'bluea':
+        if findindex('bluea',toreachstation) <= 34 and findindex('bluea',toreachstation) >= 20:
+            interlst.extend(["Rajiv Chowk","Hauz Khas"])
+        else:
+            if findindex('bluea',toreachstation) > 34:
+                interlst.append("Botanical Garden")
+            else:
+                interlst.append("Janakpuri West")
+    if line == 'blueb':
+        if findindex('blueb',toreachstation) <= 34 and findindex('blueb',toreachstation) >= 20:
+            interlst.extend(["Rajiv Chowk","Hauz Khas"])
+        else:
+            if findindex('blueb',toreachstation) > 34:
+                interlst.extend(["Yamuna Bank","Botanical Garden"])
+            else:
+                interlst.append("Janakpuri West")
+print(interlst)
+
+if line == toreachline:
+    dictliness = dictalllines[f"{line}line"]
+    linelist =dictliness["Approx_time_btw_stations"]
+    print (linelist)
+    
