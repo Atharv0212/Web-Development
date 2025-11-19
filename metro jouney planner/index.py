@@ -1,4 +1,12 @@
 #functions
+def samelinetime(e,f):
+    dictliness = dictalllines[f"{line}line"]
+    linelist =dictliness["Approx_time_btw_stations"]
+    if e < f:
+        return(sum(linelist[e+1:f+1]))
+    else:
+        return(sum(linelist[f+1:e+1]))
+
 def findindex(l,sts):
     dictl = f"{l}line"
     try:
@@ -184,13 +192,9 @@ if toreachline == 'magenta':
                 interlst.extend(["Yamuna Bank","Botanical Garden"])
             else:
                 interlst.append("Janakpuri West")
-print(interlst)
 
 if line == toreachline:
-    dictliness = dictalllines[f"{line}line"]
-    linelist =dictliness["Approx_time_btw_stations"]
-    if m > k:
-        print(sum(linelist[m+1:k+1]))
-    else:
-        print(sum(linelist[k:m]))
+    print(samelinetime(m,k))
+
+    
     
