@@ -97,7 +97,7 @@ except:
     pass
 
 #predicting when will metro reach
-timernhr,timernmin = map(int,input().split(":"))
+timernhr,timernmin = map(int,input("Please enter the time Right now(in 24hr clock): ").split(":"))
 timern = timernhr*60 + timernmin
 
 n = (timern - 360)%8
@@ -110,11 +110,14 @@ else:
 toreachline = input("Enter Destination line: ").strip().lower()
 toreachstation = input("Enter Destination: ").strip().title()
 
+m = findindex(line,station)
+k = findindex(toreachline,toreachstation)
 #toget optimum route
 interlst = []
 
 if toreachline == 'red':
-    interlst.append("Kashmere Gate")
+    if line != 'red':
+        interlst.append("Kashmere Gate")
     if line == 'bluea' or line == 'blueb':
         interlst.append("Rajiv Chowk")
     if line == 'magenta':
@@ -186,5 +189,8 @@ print(interlst)
 if line == toreachline:
     dictliness = dictalllines[f"{line}line"]
     linelist =dictliness["Approx_time_btw_stations"]
-    print (linelist)
+    if m > k:
+        print(sum(linelist[m+1:k+1]))
+    else:
+        print(sum(linelist[k:m]))
     
