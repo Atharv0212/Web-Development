@@ -1,5 +1,17 @@
 #functions
+def bluealter():
+    if newtime >= 480 and newtime <=600:
+        return 4
+    elif newtime >= 1020 and newtime<= 1140:
+        return 8
 
+    
+
+def peak():
+    if newtime >= 480 and newtime <=600:
+        return 4
+    elif newtime >= 1020 and newtime<= 1140:
+        return 8
 
 def samelinetime(e,f,l):
     dictliness = dictalllines[f"{l}line"]
@@ -27,7 +39,7 @@ def findindex(l,sts):
 
 def incomingMetro(lst,sts):
     n = sum(lst[:sts+1]) 
-    x = n%8
+    x = n%peak()
     return x  
 
 
@@ -109,14 +121,15 @@ except:
 #predicting when will metro reach
 timernhr,timernmin = map(int,input("Please enter the time Right now(in 24hr clock): ").split(":"))
 timern = timernhr*60 + timernmin
-
-n = (timern - 360)%8
+newtime = timern
+n = (timern - 360)%peak()
+delay = incomingMetro(dict2["Approx_time_btw_stations"],x)
 if delay>=n:
     j = delay-n
-    print(f"Metro will reach in {j}min")
+    print(f"Metro will reach in {j} min")
 else:
-    j = 8+delay -n
-    print(f"Metro will reach in {j}min")
+    j = peak()+delay -n
+    print(f"Metro will reach in {j} min")
 
 #search destination
 toreachline = input("Enter Destination line: ").strip().lower()
@@ -201,25 +214,27 @@ if line == toreachline:
     time = samelinetime(m,k,line)
     timehr = time//60
     timemin = time%60
-    print(f"You will reach your destination by {timernhr+timehr}:{timernmin+timemin+j}")
+    if timernmin+timemin+j < 10:
+        print(f"You will reach your destination by {timernhr+timehr}:0{timernmin+timemin+j}")
+    else:
+        print(f"You will reach your destination by {timernhr+timehr}:{timernmin+timemin+j}")
     print("You don't have to change lines")
 
 else:
-    totaltime = 0
     if len(interlst) == 1:
         g = samelinetime(findindex(line,station),findindex(line,interlst[0]),line)
         newtime = timern + g
-        n = (newtime - 360)%8
+        n = (newtime - 360)%peak()
         dict4 = dictalllines[f"{toreachline}line"]
         delay = incomingMetro(dictalllines[f"{toreachline}line"]["Approx_time_btw_stations"],findindex(toreachline,toreachstation))
         if delay>=n:
             j = delay-n
         else:
-            j = 8+delay -n
+            j = peak()+delay -n
         if j >= 5:
             excess = j-5
         else: 
-            excess = 8+j-5
+            excess = peak()+j-5
         newtime += excess
         o = samelinetime(findindex(toreachline,interlst[0]),findindex(toreachline,toreachstation),toreachline)
         newtime += o
@@ -234,7 +249,7 @@ else:
     if len(interlst) == 2:
         g = samelinetime(findindex(line,station),findindex(line,interlst[0]),line)
         newtime = timern + g
-        n = (newtime - 360)%8
+        n = (newtime - 360)%peak()
         lst5 = list(interchange[interlst[0]])
         lst5.remove(line)
         inter2 =lst5[0]
@@ -243,15 +258,15 @@ else:
         if delay>=n:
             j = delay-n
         else:
-            j = 8+delay -n
+            j = peak()+delay -n
         if j >= 5:
             excess = j-5
         else: 
-            excess = 8+j-5
+            excess = peak()+j-5
         newtime += excess
         o = samelinetime(findindex(inter2,interlst[0]),findindex(inter2,interlst[1]),inter2)
         newtime += o
-        n = (newtime - 360)%8
+        n = (newtime - 360)%peak()
         lst5 = list(interchange[interlst[1]])    #interlst[1] == mandi house   lst5 = yellow,blue
         lst5.remove(inter2)      #blue
         inter2 =lst5[0]                #yellow
@@ -260,11 +275,11 @@ else:
         if delay>=n:
             j = delay-n
         else:
-            j = 8+delay -n
+            j = peak()+delay -n
         if j >= 5:
             excess = j-5
         else: 
-            excess = 8+j-5
+            excess = peak()+j-5
         newtime += excess
         o = samelinetime(findindex(toreachline,interlst[1]),findindex(toreachline,toreachstation),toreachline)
         newtime += o
@@ -279,52 +294,47 @@ else:
     if interlst == ["Kashmere Gate","Rajiv Chowk","Janakpuri West"]:
         g = samelinetime(findindex('red',station),findindex('red','Kashmere Gate'),'red')
         newtime = timern + g
-        
-        n = (newtime - 360)%8
+        n = (newtime - 360)%peak()
         delay = incomingMetro(dictalllines['redline']["Approx_time_btw_stations"],15)
         if delay>=n:
             j = delay-n
         else:
-            j = 8+delay -n
+            j = peak()+delay -n
         if j >= 5:
             excess = j-5
         else: 
-            excess = 8+j-5
+            excess = peak()+j-5
         newtime += excess
-        
         g = samelinetime(findindex('yellow','Kashmere Gate'),findindex('yellow','Rajiv Chowk'),'yellow')
-        
-        
         newtime += g
-        
-        n = (newtime - 360)%8
-        delay = incomingMetro(dictalllines['bluealine']["Approx_time_btw_stations"],15)
+        n = (newtime - 360)%peak()
+        delay = incomingMetro(dictalllines['bluealine']["Approx_time_btw_stations"],28)
         if delay>=n:
             j = delay-n
         else:
-            j = 8+delay -n
+            j = peak()+delay -n
         if j >= 5:
             excess = j-5
         else: 
-            excess = 8+j-5
+            excess = peak()+j-5
         newtime += excess
         
         g = samelinetime(findindex('bluea','Rajiv Chowk'),findindex('bluea','Janakpuri West'),'bluea')
         newtime += g
-        n = (newtime - 360)%8
-        delay = incomingMetro(dictalllines['bluealine']["Approx_time_btw_stations"],15)
+        n = (newtime - 360)%peak()
+        delay = incomingMetro(dictalllines['magentaline']["Approx_time_btw_stations"],0)
         if delay>=n:
             j = delay-n
         else:
-            j = 8+delay -n
+            j = peak()+delay -n
         if j >= 5:
             excess = j-5
         else: 
-            excess = 8+j-5
+            excess = peak()+j-5
         newtime += excess
-        
         o = samelinetime(findindex('magenta','Janakpuri West'),findindex('magenta',toreachstation),'magenta')
         newtime += o
+        
         if len(str(newtime%60)) == 1:
             print(f"You will have to interchange at Kashmere Gate")
             print(f"Then interchange at Rajiv Chowk")
