@@ -229,15 +229,17 @@ else:
         else:
             print(f"You will have to interchange at {interlst[0]}")
             print(f"You shall reach your destination by {newtime//60}:{newtime%60}")
+    #interlist = > [khasmere gate,botanial]
+    #lst5 = (red,yellow)  line = red inter2 = yellow
     if len(interlst) == 2:
         g = samelinetime(findindex(line,station),findindex(line,interlst[0]),line)
         newtime = timern + g
         n = (newtime - 360)%8
-        lst5 = interchange[interlst[0]]
-        inter1 = lst5.pop(line)
+        lst5 = list(interchange[interlst[0]])
+        lst5.remove(line)
         inter2 =lst5[0]
         dict4 = dictalllines[f"{inter2}line"]
-        delay = incomingMetro(dictalllines[f"{lst5[0]}line"]["Approx_time_btw_stations"],findindex(lst5[0],inter1))
+        delay = incomingMetro(dictalllines[f"{inter2}line"]["Approx_time_btw_stations"],findindex(lst5[0],interlst[0]))
         if delay>=n:
             j = delay-n
         else:
@@ -250,11 +252,11 @@ else:
         o = samelinetime(findindex(inter2,interlst[0]),findindex(inter2,interlst[1]),inter2)
         newtime += o
         n = (newtime - 360)%8
-        lst5 = interchange[interlst[1]]
-        inter1 = lst5.pop(inter2)
-        inter2 =lst5[0]
+        lst5 = list(interchange[interlst[1]])    #interlst[1] == mandi house   lst5 = yellow,blue
+        lst5.remove(inter2)      #blue
+        inter2 =lst5[0]                #yellow
         dict4 = dictalllines[f"{toreachline}line"]
-        delay = incomingMetro(dictalllines[f"{toreachline}line"]["Approx_time_btw_stations"],findindex(toreachline,))
+        delay = incomingMetro(dictalllines[f"{toreachline}line"]["Approx_time_btw_stations"],findindex(toreachline,interlst[1]))
         if delay>=n:
             j = delay-n
         else:
@@ -264,8 +266,77 @@ else:
         else: 
             excess = 8+j-5
         newtime += excess
-        o = samelinetime(findindex(inter2,interlst[0]),findindex(inter2,interlst[1]),inter2)
+        o = samelinetime(findindex(toreachline,interlst[1]),findindex(toreachline,toreachstation),toreachline)
         newtime += o
+        if len(str(newtime%60)) == 1:
+            print(f"You will have to interchange at {interlst[0]}")
+            print(f"Then interchange at {interlst[1]}")
+            print(f"{newtime//60}:0{newtime%60}")
+        else:
+            print(f"You will have to interchange at {interlst[0]}")
+            print(f"Then interchange at {interlst[1]}")
+            print(f"You shall reach your destination by {newtime//60}:{newtime%60}")
+    if interlst == ["Kashmere Gate","Rajiv Chowk","Janakpuri West"]:
+        g = samelinetime(findindex('red',station),findindex('red','Kashmere Gate'),'red')
+        newtime = timern + g
+        
+        n = (newtime - 360)%8
+        delay = incomingMetro(dictalllines['redline']["Approx_time_btw_stations"],15)
+        if delay>=n:
+            j = delay-n
+        else:
+            j = 8+delay -n
+        if j >= 5:
+            excess = j-5
+        else: 
+            excess = 8+j-5
+        newtime += excess
+        
+        g = samelinetime(findindex('yellow','Kashmere Gate'),findindex('yellow','Rajiv Chowk'),'yellow')
+        
+        
+        newtime += g
+        
+        n = (newtime - 360)%8
+        delay = incomingMetro(dictalllines['bluealine']["Approx_time_btw_stations"],15)
+        if delay>=n:
+            j = delay-n
+        else:
+            j = 8+delay -n
+        if j >= 5:
+            excess = j-5
+        else: 
+            excess = 8+j-5
+        newtime += excess
+        
+        g = samelinetime(findindex('bluea','Rajiv Chowk'),findindex('bluea','Janakpuri West'),'bluea')
+        newtime += g
+        n = (newtime - 360)%8
+        delay = incomingMetro(dictalllines['bluealine']["Approx_time_btw_stations"],15)
+        if delay>=n:
+            j = delay-n
+        else:
+            j = 8+delay -n
+        if j >= 5:
+            excess = j-5
+        else: 
+            excess = 8+j-5
+        newtime += excess
+        
+        o = samelinetime(findindex('magenta','Janakpuri West'),findindex('magenta',toreachstation),'magenta')
+        newtime += o
+        if len(str(newtime%60)) == 1:
+            print(f"You will have to interchange at Kashmere Gate")
+            print(f"Then interchange at Rajiv Chowk")
+            print(f"Then interchange at Janakpuri West")
+            print(f"You shall reach your destination by {newtime//60}:0{newtime%60}")
+        else:
+            print(f"You will have to interchange at Kashmere Gate")
+            print(f"Then interchange at Rajiv Chowk")
+            print(f"Then interchange at Janakpuri West")
+            print(f"You shall reach your destination by {newtime//60}:{newtime%60}")
+    
+
 
     
     
