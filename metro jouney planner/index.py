@@ -1,8 +1,8 @@
 #functions
 
 
-def samelinetime(e,f):
-    dictliness = dictalllines[f"{line}line"]
+def samelinetime(e,f,l):
+    dictliness = dictalllines[f"{l}line"]
     linelist =dictliness["Approx_time_btw_stations"]
     if e < f:
         return(sum(linelist[e+1:f+1]))
@@ -198,7 +198,7 @@ if toreachline == 'magenta':
                 interlst.append("Janakpuri West")
 
 if line == toreachline:
-    time = samelinetime(m,k)
+    time = samelinetime(m,k,line)
     timehr = time//60
     timemin = time%60
     print(f"You will reach your destination by {timernhr+timehr}:{timernmin+timemin+j}")
@@ -207,21 +207,68 @@ if line == toreachline:
 else:
     totaltime = 0
     if len(interlst) == 1:
-        g = samelinetime(findindex(line,station),findindex(line,interlst[0]))
+        g = samelinetime(findindex(line,station),findindex(line,interlst[0]),line)
         newtime = timern + g
         n = (newtime - 360)%8
-    dict4 = dictalllines[f"{toreachline}line"]
-    delay = incomingMetro(dictalllines[f"{toreachline}line"]["Approx_time_btw_stations"],findindex(toreachline,toreachstation))
-    if delay>=n:
-        j = delay-n
-    else:
-        j = 8+delay -n
-    if j >= 5:
-        excess = j-5
-    else: 
-        excess = 8+j-5
-    newtime += excess
-    o = samelinetime(findindex(toreachline,interlst[0]),findindex(toreachline,toreachstation))
-    newtime += o
-    print(f"{newtime//60}:{newtime%60}")
+        dict4 = dictalllines[f"{toreachline}line"]
+        delay = incomingMetro(dictalllines[f"{toreachline}line"]["Approx_time_btw_stations"],findindex(toreachline,toreachstation))
+        if delay>=n:
+            j = delay-n
+        else:
+            j = 8+delay -n
+        if j >= 5:
+            excess = j-5
+        else: 
+            excess = 8+j-5
+        newtime += excess
+        o = samelinetime(findindex(toreachline,interlst[0]),findindex(toreachline,toreachstation),toreachline)
+        newtime += o
+        if len(str(newtime%60)) == 1:
+            print(f"You will have to interchange at {interlst[0]}")
+            print(f"{newtime//60}:0{newtime%60}")
+        else:
+            print(f"You will have to interchange at {interlst[0]}")
+            print(f"You shall reach your destination by {newtime//60}:{newtime%60}")
+    if len(interlst) == 2:
+        g = samelinetime(findindex(line,station),findindex(line,interlst[0]),line)
+        newtime = timern + g
+        n = (newtime - 360)%8
+        lst5 = interchange[interlst[0]]
+        inter1 = lst5.pop(line)
+        inter2 =lst5[0]
+        dict4 = dictalllines[f"{inter2}line"]
+        delay = incomingMetro(dictalllines[f"{lst5[0]}line"]["Approx_time_btw_stations"],findindex(lst5[0],inter1))
+        if delay>=n:
+            j = delay-n
+        else:
+            j = 8+delay -n
+        if j >= 5:
+            excess = j-5
+        else: 
+            excess = 8+j-5
+        newtime += excess
+        o = samelinetime(findindex(inter2,interlst[0]),findindex(inter2,interlst[1]),inter2)
+        newtime += o
+        n = (newtime - 360)%8
+        lst5 = interchange[interlst[1]]
+        inter1 = lst5.pop(inter2)
+        inter2 =lst5[0]
+        dict4 = dictalllines[f"{toreachline}line"]
+        delay = incomingMetro(dictalllines[f"{toreachline}line"]["Approx_time_btw_stations"],findindex(toreachline,))
+        if delay>=n:
+            j = delay-n
+        else:
+            j = 8+delay -n
+        if j >= 5:
+            excess = j-5
+        else: 
+            excess = 8+j-5
+        newtime += excess
+        o = samelinetime(findindex(inter2,interlst[0]),findindex(inter2,interlst[1]),inter2)
+        newtime += o
+
+    
+    
+
+        
     
