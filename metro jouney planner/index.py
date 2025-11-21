@@ -1,16 +1,10 @@
 #functions
-def bluealter():
-    if newtime >= 480 and newtime <=600:
-        return 4
-    elif newtime >= 1020 and newtime<= 1140:
-        return 8
-
-    
-
 def peak():
     if newtime >= 480 and newtime <=600:
         return 4
     elif newtime >= 1020 and newtime<= 1140:
+        return 4
+    else:
         return 8
 
 def samelinetime(e,f,l):
