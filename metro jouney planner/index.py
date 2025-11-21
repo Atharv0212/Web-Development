@@ -33,8 +33,21 @@ def findindex(l,sts):
 
 def incomingMetro(lst,sts):
     n = sum(lst[:sts+1]) 
-    x = n%peak()
-    return x  
+    if lst == (8, 3, 3, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 2, 2, 2, 3, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2):
+        x = n%(peak()*2)
+        print('hi')
+        name = 'a'
+        
+        return x , name
+    if lst == (0,3,3,2,2,2,2,2,3,2,2,3,2,2,2,2,2,2,2,2,2,2,3,2,2,2,2,3,2,2,2,3,2,2,2,2,2,2,2,3,2):
+        x = n%(peak()*2)
+        name = 'b'
+    else:  
+        x = n%peak()
+        print('bye')
+        name = None
+    
+    return x , name
 
 
 with open("metro_data.txt",'r') as f:
@@ -116,14 +129,51 @@ except:
 timernhr,timernmin = map(int,input("Please enter the time Right now(in 24hr clock): ").split(":"))
 timern = timernhr*60 + timernmin
 newtime = timern
+
 n = (timern - 360)%peak()
-delay = incomingMetro(dict2["Approx_time_btw_stations"],x)
-if delay>=n:
-    j = delay-n
-    print(f"Metro will reach in {j} min")
-else:
-    j = peak()+delay -n
-    print(f"Metro will reach in {j} min")
+#noida =>360, 376, 392  #vaishalli =>308, 314, 330
+print(dict2["Approx_time_btw_stations"])
+delay,bluetype = incomingMetro(dict2["Approx_time_btw_stations"],x)
+print(delay,bluetype)
+print(delay, 'uiho')
+if bluetype == 'a':
+    if delay>=n:
+        j = delay-n
+
+        print(f"Metro to Noida and from Noida will reach in {j} min")
+        if j <= 8:
+            print(f"Metro to Vaishalli and from Vaishalli will reach in {j+peak()} min")
+        else:
+            print(f"Metro to Vaishalli and from Vaishalli will reach in {j-peak()} min")
+    else:
+        j = peak()+delay -n
+        print(f"Metro to Noida and from Noida will reach in {j} min")
+        if j <= 8:
+            print(f"Metro to Vaishalli and from Vaishalli will reach in {j+peak()} min")
+        else:
+            print(f"Metro to Vaishalli and from Vaishalli will reach in {j-peak()} min")
+if bluetype == 'b':
+    if delay>=n:
+        j = delay-n
+        print(f"Metro to Vaishalli and from Vaishalli will reach in {j} min")
+        if j <= 8:
+            print(f"Metro to Noida and from Noida will reach in {j+peak()} min")
+        else:
+            print(f"Metro to Noida and from Noida will reach in {j-peak()} min")
+    else:
+        j = peak()+delay -n
+        print(f"Metro to Vaishalli and from Vaishalli will reach in {j} min")
+        if j <= 8:
+            print(f"Metro to Noida and from Noida will reach in {j+peak()} min")
+        else:
+            print(f"Metro to Noida and from Noida will reach in {j-peak()} min")
+if bluetype == None:
+    if delay>=n:
+        j = delay-n
+        print(f"Metro will reach in {j} min")
+    else:
+        j = peak()+delay -n
+        print(f"Metro will reach in {j} min")
 
 #search destination
 toreachline = input("Enter Destination line: ").strip().lower()

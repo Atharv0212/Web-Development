@@ -17,11 +17,11 @@ bluealine
 bluea_line_stations
 Dwarka Sector 21,Dwarka Sector 8,Dwarka Sector 9,Dwarka Sector 10,Dwarka Sector 11,Dwarka Sector 12,Dwarka Sector 13,Dwarka Sector 14,Dwarka,Dwarka Mor,Nawada,Uttam Nagar West,Uttam Nagar East,Janakpuri West,Janakpuri East,Tilak Nagar,Subhash Nagar,Tagore Garden,Rajouri Garden,Ramesh Nagar,Moti Nagar,Kirti Nagar,Shadipur,Patel Nagar,Rajendra Place,Karol Bagh,Jhandewalan,Ramakrishna Ashram Marg,Rajiv Chowk,Barakhamba Road,Mandi House,Pragati Maidan,Indraprastha,Yamuna Bank,Akshardham,Mayur Vihar I,Mayur Vihar Extension,New Ashok Nagar,Noida Sector 62,Noida Sector 59,Noida Sector 61,Noida Sector 52,Noida City Centre,Golf Course,Botanical Garden,Noida Sector 18,Noida Sector 16,Noida Sector 15,Noida Electronic City,
 Approx_time_btw_stations
-(0,3,3,2,2,2,2,2,2,2,2,3,2,2,2,2,2,2,2,3,2,2,2,2,2,2,2,2,3,2,2,2,3,2,2,2,2,2,2,2,2,2,3,2,2,2,2,3,2,2)
+(8,3,3,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,3,2,2,2,3,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2)
 bluebline
 blueb_line_stations
 Dwarka Sector 21,Dwarka Sector 8,Dwarka Sector 9,Dwarka Sector 10,Dwarka Sector 11,Dwarka Sector 12,Dwarka Sector 13,Dwarka Sector 14,Dwarka,Dwarka Mor,Nawada,Uttam Nagar West,Uttam Nagar East,Janakpuri West,Janakpuri East,Tilak Nagar,Subhash Nagar,Tagore Garden,Rajouri Garden,Ramesh Nagar,Moti Nagar,Kirti Nagar,Shadipur,Patel Nagar,Rajendra Place,Karol Bagh,Jhandewalan,Ramakrishna Ashram Marg,Rajiv Chowk,Barakhamba Road,Mandi House,Pragati Maidan,Indraprastha,Yamuna Bank,Laxmi Nagar, Nirman Vihar, Preet Vihar, Karkarduma,Anand Vihar, Kaushambi, Vaishali
 Approx_time_btw_stations
-(0,3,3,2,2,2,2,2,2,2,2,3,2,2,2,2,2,2,2,2,2,2,3,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2)
+(0,3,3,2,2,2,2,2,3,2,2,3,2,2,2,2,2,2,2,2,2,2,3,2,2,2,2,3,2,2,2,3,2,2,2,2,2,2,2,3,2)
 Interchange
 Yamuna Bank(bluea;blueb),Botanical Garden(bluea;magenta),Janakpuri West(blue;magenta),Kashmere Gate(yellow;red),Rajiv Chowk(yellow;blue),Hauz Khas(yellow;magenta)
