@@ -1,4 +1,14 @@
 #functions
+def farecalc():
+    x = newtime - timern
+    if x < 11:
+        fare = 20
+    else:
+        p = x - 10
+        fare = 5*p*0.5
+    return fare
+
+
 def peak():
     if newtime >= 480 and newtime <=600:
         return 4
@@ -114,9 +124,10 @@ if dictl in dictalllines:
         
     except:
         print("station not found")
+        exit()
 else:
     print("Line not found")
-
+    exit()
 try:
     delay = incomingMetro(dict2["Approx_time_btw_stations"],x)
     
@@ -124,19 +135,27 @@ except:
     pass
 
 #predicting when will metro reach
-timernhr,timernmin = map(int,input("Please enter the time Right now(in 24hr clock): ").split(":"))
+timernhr,timernmin = map(int,input("Please enter the time Right now(in 24hr clock): (HH:MM) => ").split(":"))
+timefine = False
+while timefine == False:      #checking if time format is fine
+    if timernhr > 24:  
+        print("Please input correct time format")
+        timernhr,timernmin = map(int,input("Please enter the time Right now(in 24hr clock): (HH:MM) => ").split(":"))
+        timefine = False
+    if timernmin > 60:
+        print("Please input correct time format")
+        timernhr,timernmin = map(int,input("Please enter the time Right now(in 24hr clock): (HH:MM) => ").split(":"))
+        timefine = False
+    else:
+        timefine = True
+
 timern = timernhr*60 + timernmin
 newtime = timern
-
 n = (timern - 360)%peak()
-#noida =>360, 376, 392  #vaishalli =>308, 314, 330
-
 delay,bluetype = incomingMetro(dict2["Approx_time_btw_stations"],x)
-
 if bluetype == 'a':
     if delay>=n:
         j = delay-n
-
         print(f"Metro to Noida and from Noida will reach in {j} min")
         if findindex(line,station) < 33:
             if j <= peak():
@@ -175,6 +194,7 @@ if bluetype == None:
     else:
         j = peak()+delay -n
         print(f"Metro will reach in {j} min")
+
 
 #search destination
 toreachline = input("Enter Destination line: ").strip().lower()
@@ -396,11 +416,5 @@ else:
             print(f"Then interchange at Rajiv Chowk")
             print(f"Then interchange at Janakpuri West")
             print(f"You shall reach your destination by {newtime//60}:{newtime%60}")
-    
 
-
-    
-    
-
-        
-    
+print(f"The Total fare for the journey will be ₹{farecalc()}")  
