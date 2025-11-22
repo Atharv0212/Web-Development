@@ -33,18 +33,16 @@ def findindex(l,sts):
 
 def incomingMetro(lst,sts):
     n = sum(lst[:sts+1]) 
-    if lst == (8, 3, 3, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 2, 2, 2, 3, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2):
+    if lst == (8,3,3,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,3,2,2,2,3,2,2,2,2,2,2,2,2,2,2,2,3,2,2,3,2,2):
         x = n%(peak()*2)
-        print('hi')
         name = 'a'
-        
         return x , name
-    if lst == (0,3,3,2,2,2,2,2,3,2,2,3,2,2,2,2,2,2,2,2,2,2,3,2,2,2,2,3,2,2,2,3,2,2,2,2,2,2,2,3,2):
+    if lst == (0,3,3,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,3,2,2,2,3,2,2,2,2,2,2,2,2):
         x = n%(peak()*2)
         name = 'b'
     else:  
         x = n%peak()
-        print('bye')
+        
         name = None
     
     return x , name
@@ -132,41 +130,44 @@ newtime = timern
 
 n = (timern - 360)%peak()
 #noida =>360, 376, 392  #vaishalli =>308, 314, 330
-print(dict2["Approx_time_btw_stations"])
+
 delay,bluetype = incomingMetro(dict2["Approx_time_btw_stations"],x)
-print(delay,bluetype)
-print(delay, 'uiho')
+
 if bluetype == 'a':
     if delay>=n:
         j = delay-n
 
         print(f"Metro to Noida and from Noida will reach in {j} min")
-        if j <= 8:
-            print(f"Metro to Vaishalli and from Vaishalli will reach in {j+peak()} min")
-        else:
-            print(f"Metro to Vaishalli and from Vaishalli will reach in {j-peak()} min")
+        if findindex(line,station) < 33:
+            if j <= peak():
+                print(f"Metro to Vaishalli and from Vaishalli will reach in {j+peak()} min")
+            else:
+                print(f"Metro to Vaishalli and from Vaishalli will reach in {j-peak()} min")
     else:
         j = peak()+delay -n
         print(f"Metro to Noida and from Noida will reach in {j} min")
-        if j <= 8:
-            print(f"Metro to Vaishalli and from Vaishalli will reach in {j+peak()} min")
-        else:
-            print(f"Metro to Vaishalli and from Vaishalli will reach in {j-peak()} min")
+        if findindex(line,station) < 33:
+            if j <= peak():
+                print(f"Metro to Vaishalli and from Vaishalli will reach in {j+peak()} min")
+            else:
+                print(f"Metro to Vaishalli and from Vaishalli will reach in {j-peak()} min")
 if bluetype == 'b':
     if delay>=n:
         j = delay-n
         print(f"Metro to Vaishalli and from Vaishalli will reach in {j} min")
-        if j <= 8:
-            print(f"Metro to Noida and from Noida will reach in {j+peak()} min")
-        else:
-            print(f"Metro to Noida and from Noida will reach in {j-peak()} min")
+        if findindex(line,station) < 33:
+            if j <= peak():
+                print(f"Metro to Noida and from Noida will reach in {j+peak()} min")
+            else:
+                print(f"Metro to Noida and from Noida will reach in {j-peak()} min")
     else:
         j = peak()+delay -n
         print(f"Metro to Vaishalli and from Vaishalli will reach in {j} min")
-        if j <= 8:
-            print(f"Metro to Noida and from Noida will reach in {j+peak()} min")
-        else:
-            print(f"Metro to Noida and from Noida will reach in {j-peak()} min")
+        if findindex(line,station) < 33:
+            if j <= peak():
+                print(f"Metro to Noida and from Noida will reach in {j+peak()} min")
+            else:
+                print(f"Metro to Noida and from Noida will reach in {j-peak()} min")
 if bluetype == None:
     if delay>=n:
         j = delay-n
@@ -181,7 +182,7 @@ toreachstation = input("Enter Destination: ").strip().title()
 
 m = findindex(line,station)
 k = findindex(toreachline,toreachstation)
-#toget optimum route
+#to get optimum route
 interlst = []
 
 if toreachline == 'red':
@@ -205,7 +206,8 @@ if toreachline =='bluea':
     if line == 'red':
         interlst.extend(["Kashmere Gate","Rajiv Chowk"])
     if line == 'blueb':
-        interlst.append('Yamuna Bank')
+        if k >= 33:
+            interlst.append('Yamuna Bank')
     if line == 'magenta':
         if findindex('magenta',toreachstation) <= 18 and findindex('magenta',toreachstation) >= 5:
             interlst.extend(["Hauz Khas","Rajiv Chowk"])
@@ -220,7 +222,8 @@ if toreachline == 'blueb':
     if line == 'red':
         interlst.extend(["Kashmere Gate","Rajiv Chowk"])
     if line == 'bluea':
-        interlst.append('Yamuna Bank')
+        if k >= 33:
+            interlst.append('Yamuna Bank')
     if line == 'magenta':
         if findindex('magenta',toreachstation) <= 18 and findindex('magenta',toreachstation) >= 5:
             interlst.extend(["Hauz Khas","Rajiv Chowk"])
@@ -254,7 +257,7 @@ if toreachline == 'magenta':
             else:
                 interlst.append("Janakpuri West")
 
-if line == toreachline:
+if len(interlst) == 0:
     time = samelinetime(m,k,line)
     timehr = time//60
     timemin = time%60
@@ -270,7 +273,7 @@ else:
         newtime = timern + g
         n = (newtime - 360)%peak()
         dict4 = dictalllines[f"{toreachline}line"]
-        delay = incomingMetro(dictalllines[f"{toreachline}line"]["Approx_time_btw_stations"],findindex(toreachline,toreachstation))
+        delay,bluetype = incomingMetro(dictalllines[f"{toreachline}line"]["Approx_time_btw_stations"],findindex(toreachline,toreachstation))
         if delay>=n:
             j = delay-n
         else:
@@ -284,7 +287,7 @@ else:
         newtime += o
         if len(str(newtime%60)) == 1:
             print(f"You will have to interchange at {interlst[0]}")
-            print(f"{newtime//60}:0{newtime%60}")
+            print(f"You shall reach your destination by {newtime//60}:0{newtime%60}")
         else:
             print(f"You will have to interchange at {interlst[0]}")
             print(f"You shall reach your destination by {newtime//60}:{newtime%60}")
