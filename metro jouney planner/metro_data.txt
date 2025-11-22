@@ -24,4 +24,4 @@ Dwarka Sector 21,Dwarka Sector 8,Dwarka Sector 9,Dwarka Sector 10,Dwarka Sector 
 Approx_time_btw_stations
 (0,3,3,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,3,2,2,2,3,2,2,2,2,2,2,2,2)
 Interchange
-Yamuna Bank(bluea;blueb),Botanical Garden(bluea;magenta),Janakpuri West(blue;magenta),Kashmere Gate(yellow;red),Rajiv Chowk(yellow;blue),Hauz Khas(yellow;magenta)
+Yamuna Bank(bluea;blueb;None),Botanical Garden(bluea;magenta;blueb),Janakpuri West(bluea;blueb;magenta),Kashmere Gate(yellow;red;None),Rajiv Chowk(yellow;bluea;blueb),Hauz Khas(yellow;magenta;None)

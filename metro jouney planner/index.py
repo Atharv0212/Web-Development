@@ -68,8 +68,8 @@ interchange = {}
 lst1 = list(lst[26].split(","))
 for i in lst1:
     a,b = i[:-1].split("(")
-    c,d = b.split(";")
-    interchange[a] = (c,d)
+    c,d,z = b.split(";")
+    interchange[a] = (c,d,z)
 
 
 
@@ -186,13 +186,12 @@ k = findindex(toreachline,toreachstation)
 interlst = []
 
 if toreachline == 'red':
-    if line != 'red':
-        interlst.append("Kashmere Gate")
     if line == 'bluea' or line == 'blueb':
         interlst.append("Rajiv Chowk")
+        interlst.append("Kashmere Gate")
     if line == 'magenta':
         interlst.append("Hauz Khas")
-    
+        interlst.append("Kashmere Gate")
 if toreachline == 'yellow':
     if line == 'bluea' or line == 'blueb':
         interlst.append("Rajiv Chowk")
@@ -294,14 +293,19 @@ else:
     #interlist = > [khasmere gate,botanial]
     #lst5 = (red,yellow)  line = red inter2 = yellow
     if len(interlst) == 2:
+        
         g = samelinetime(findindex(line,station),findindex(line,interlst[0]),line)
         newtime = timern + g
         n = (newtime - 360)%peak()
         lst5 = list(interchange[interlst[0]])
         lst5.remove(line)
+        if line == 'bluea' and interlst[0] != 'Yamuna Bank':
+            lst5.remove('blueb')
+        if line == 'blueb' and interlst[0] != 'Yamuna Bank':
+            lst5.remove('bluea')
         inter2 =lst5[0]
         dict4 = dictalllines[f"{inter2}line"]
-        delay = incomingMetro(dictalllines[f"{inter2}line"]["Approx_time_btw_stations"],findindex(lst5[0],interlst[0]))
+        delay,bluetype = incomingMetro(dictalllines[f"{inter2}line"]["Approx_time_btw_stations"],findindex(lst5[0],interlst[0]))
         if delay>=n:
             j = delay-n
         else:
@@ -318,7 +322,7 @@ else:
         lst5.remove(inter2)      #blue
         inter2 =lst5[0]                #yellow
         dict4 = dictalllines[f"{toreachline}line"]
-        delay = incomingMetro(dictalllines[f"{toreachline}line"]["Approx_time_btw_stations"],findindex(toreachline,interlst[1]))
+        delay,bluetype = incomingMetro(dictalllines[f"{toreachline}line"]["Approx_time_btw_stations"],findindex(toreachline,interlst[1]))
         if delay>=n:
             j = delay-n
         else:
@@ -342,7 +346,7 @@ else:
         g = samelinetime(findindex('red',station),findindex('red','Kashmere Gate'),'red')
         newtime = timern + g
         n = (newtime - 360)%peak()
-        delay = incomingMetro(dictalllines['redline']["Approx_time_btw_stations"],15)
+        delay,bluetype = incomingMetro(dictalllines['redline']["Approx_time_btw_stations"],15)
         if delay>=n:
             j = delay-n
         else:
@@ -355,7 +359,7 @@ else:
         g = samelinetime(findindex('yellow','Kashmere Gate'),findindex('yellow','Rajiv Chowk'),'yellow')
         newtime += g
         n = (newtime - 360)%peak()
-        delay = incomingMetro(dictalllines['bluealine']["Approx_time_btw_stations"],28)
+        delay,bluetype = incomingMetro(dictalllines['bluealine']["Approx_time_btw_stations"],28)
         if delay>=n:
             j = delay-n
         else:
@@ -369,7 +373,7 @@ else:
         g = samelinetime(findindex('bluea','Rajiv Chowk'),findindex('bluea','Janakpuri West'),'bluea')
         newtime += g
         n = (newtime - 360)%peak()
-        delay = incomingMetro(dictalllines['magentaline']["Approx_time_btw_stations"],0)
+        delay,bluebtype = incomingMetro(dictalllines['magentaline']["Approx_time_btw_stations"],0)
         if delay>=n:
             j = delay-n
         else:
