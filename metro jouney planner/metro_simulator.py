@@ -171,6 +171,7 @@ if newtime >= 1380:
     print("Sorry, the sevice is not available please return at 6'o clock (morning)")
     exit()
 
+#outputting when the metro will reach
 n = (timern - 360)%peakhours()
 delay,bluetype = incomingMetro(dictalllines[f"{line}line"]["Approx_time_btw_stations"],stationindex)
 if bluetype == 'a':  #fixture if line is blueb
@@ -310,15 +311,18 @@ else:
     if len(interlst) == 1:    #to get time for 1 interchange
         g = samelinetime(findindex(line,station),findindex(line,interlst[0]),line)
         newtime = timern + g
+        if newtime > 1380:
+            print("Sorry, with the time you plan to depart, you cannot reach your destination as metro service stops at 23:00")
+            exit()
         n = (newtime - 360)%peakhours()
         dict4 = dictalllines[f"{toreachline}line"]
         delay,bluetype = incomingMetro(dictalllines[f"{toreachline}line"]["Approx_time_btw_stations"],findindex(toreachline,toreachstation))
         if delay>=n:
-            j = delay-n
+            j = delay-n                #if we reach and interchange, before next metro comes, 
         else:
             j = peakhours()+delay -n
         if j >= 5:
-            excess = j-5
+            excess = j-5                  #if we reach and interchange, and the train leaves,
         else: 
             excess = peakhours()+j-5
         newtime += excess
@@ -335,6 +339,9 @@ else:
         
         g = samelinetime(findindex(line,station),findindex(line,interlst[0]),line)
         newtime = timern + g
+        if newtime > 1380:
+            print("Sorry, with the time you plan to depart, you cannot reach your destination as metro service stops at 23:00")
+            exit()
         n = (newtime - 360)%peakhours()
         lst5 = list(interchange[interlst[0]])
         lst5.remove(line)
@@ -356,6 +363,9 @@ else:
         newtime += excess
         o = samelinetime(findindex(inter2,interlst[0]),findindex(inter2,interlst[1]),inter2)
         newtime += o
+        if newtime > 1380:
+            print("Sorry, with the time you plan to depart, you cannot reach your destination as metro service stops at 23:00")
+            exit()
         n = (newtime - 360)%peakhours()
         lst5 = list(interchange[interlst[1]])   
         lst5.remove(inter2)      
@@ -386,6 +396,9 @@ else:
     if interlst == ["Kashmere Gate","Rajiv Chowk","Janakpuri West"]:
         g = samelinetime(findindex('red',station),findindex('red','Kashmere Gate'),'red')
         newtime = timern + g
+        if newtime > 1380:
+            print("Sorry, with the time you plan to depart, you cannot reach your destination as metro service stops at 23:00")
+            exit()
         n = (newtime - 360)%peakhours()
         delay,bluetype = incomingMetro(dictalllines['redline']["Approx_time_btw_stations"],15)
         if delay>=n:
@@ -399,6 +412,9 @@ else:
         newtime += excess
         g = samelinetime(findindex('yellow','Kashmere Gate'),findindex('yellow','Rajiv Chowk'),'yellow')
         newtime += g
+        if newtime > 1380:
+            print("Sorry, with the time you plan to depart, you cannot reach your destination as metro service stops at 23:00")
+            exit()
         n = (newtime - 360)%peakhours()
         delay,bluetype = incomingMetro(dictalllines['bluealine']["Approx_time_btw_stations"],28)
         if delay>=n:
@@ -410,10 +426,11 @@ else:
         else: 
             excess = peakhours()+j-5
         newtime += excess
-        if newtime > 1380:
-            print("Sorry, with the time you plan to depart, you cannot reach your destination as metro service stops at 11:00")
         g = samelinetime(findindex('bluea','Rajiv Chowk'),findindex('bluea','Janakpuri West'),'bluea')
         newtime += g
+        if newtime > 1380:
+            print("Sorry, with the time you plan to depart, you cannot reach your destination as metro service stops at 23:00")
+            exit()
         n = (newtime - 360)%peakhours()
         delay,bluebtype = incomingMetro(dictalllines['magentaline']["Approx_time_btw_stations"],0)
         if delay>=n:
@@ -425,8 +442,6 @@ else:
         else: 
             excess = peakhours()+j-5
         newtime += excess
-        if newtime > 1380:
-            print("Sorry, with the time you plan to depart, you cannot reach your destination as metro service stops at 11:00")
         o = samelinetime(findindex('magenta','Janakpuri West'),findindex('magenta',toreachstation),'magenta')
         newtime += o
         
@@ -441,4 +456,5 @@ else:
             print(f"Then interchange at Janakpuri West")
             print(f"You shall reach your destination by {newtime//60}:{newtime%60}")
 
+#final total fare
 print(f"The Total fare for the journey will be ₹{farecalc()}")  
