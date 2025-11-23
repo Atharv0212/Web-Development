@@ -38,7 +38,7 @@ def samelinetime(e,f,l):
 
 def findindex(l,sts):
     '''
-    finds index corresponding to the 
+    finds index corresponding to the line
     '''
     dictl = f"{l}line"
     try:
@@ -53,7 +53,23 @@ def findindex(l,sts):
                 
     except:
         print("Line not found") 
+
+def lineStationCheck(l,sts):
+    '''
+    code checks if the station and line exists and also return the index of the station
+    '''
+    try:
+        station_list = dictalllines[f"{l}line"].get(f"{l}_line_stations")
+    except:
+        print("Line not found")
+        exit()
+    try:
+        x = station_list.index(sts)
+    except:
+        print("station not found")
+        exit()
     
+    return x
     
 
 def incomingMetro(lst,sts):
@@ -77,7 +93,7 @@ def incomingMetro(lst,sts):
 with open("metro_data.txt",'r') as f:
     lst = f.readlines()
 
-#Extracting Data from metro_data and converting to respective lines dictonary
+#Extracting Data to metro_data and converting to respective lines dictonary
 redstations = tuple(lst[2][:-1].split(","))
 redtime = tuple(map(int,lst[4][1:-2].split(",")))
 yellowstations = tuple(lst[7][:-1].split(","))
@@ -128,97 +144,86 @@ dictalllines[lst[20][:-1]] = dictblueb
 #inputing and finding index of station
 line = input("Enter line: ").strip().lower()
 station = input("Enter station name: ").strip().title()
+stationindex = lineStationCheck(line,station)
 
-dictl = f"{line}line"
-if dictl in dictalllines:
-    dict2 = dictalllines[dictl]
-    station_list = dict2.get(f"{line}_line_stations")
-    try:
-        x = station_list.index(station)
-        
-    except:
-        print("station not found")
-        exit()
-else:
-    print("Line not found")
-    exit()
-try:
-    delay = incomingMetro(dict2["Approx_time_btw_stations"],x)
-    
-except:
-    pass
-
-#predicting when will metro reach
+#inputting time right now
 timernhr,timernmin = map(int,input("Please enter the time Right now(in 24hr clock): (HH:MM) => ").split(":"))
 timefine = False
 while timefine == False:      #checking if time format is fine
-    if timernhr > 24:  
+    if timernhr > 24 or timernhr <0:  
         print("Please input correct time format")
         timernhr,timernmin = map(int,input("Please enter the time Right now(in 24hr clock): (HH:MM) => ").split(":"))
         timefine = False
-    if timernmin > 60:
+    if timernmin > 60 or timernmin <0:
         print("Please input correct time format")
         timernhr,timernmin = map(int,input("Please enter the time Right now(in 24hr clock): (HH:MM) => ").split(":"))
         timefine = False
     else:
         timefine = True
-
 timern = timernhr*60 + timernmin
 newtime = timern
+
+#to check if the time is within service range
+if newtime < 360:
+    print("Sorry, the sevice is not available please return at 6'o clock")
+    exit()
+if newtime >= 1380:
+    print("Sorry, the sevice is not available please return at 6'o clock (morning)")
+    exit()
+
 n = (timern - 360)%peakhours()
-delay,bluetype = incomingMetro(dict2["Approx_time_btw_stations"],x)
+delay,bluetype = incomingMetro(dictalllines[f"{line}line"]["Approx_time_btw_stations"],stationindex)
 if bluetype == 'a':  #fixture if line is blueb
     if delay>=n:
         j = delay-n
-        print(f"Metro to Noida and from Noida will reach in {j} min")
+        print(f"Metro to Noida Electronic City and to Dwarka Sector 21 will reach in {j} minutes")
         if findindex(line,station) < 33: #to check which side of yamuna user is on
             if j <= peakhours():
-                print(f"Metro to Vaishalli and from Vaishalli will reach in {j+peakhours()} min")
+                print(f"Metro to Dwarka Sector 21 and to Vaishalli will reach in {j+peakhours()} minutes")
             else:
-                print(f"Metro to Vaishalli and from Vaishalli will reach in {j-peakhours()} min")
+                print(f"Metro to Dwarka Sector 21 and to Vaishalli will reach in {j-peakhours()} minutes")
     else:
         j = peakhours()+delay -n
-        print(f"Metro to Noida and from Noida will reach in {j} min")
+        print(f"Metro to Noida Electronic City and to Dwarka Sector 21 will reach in {j} min")
         if findindex(line,station) < 33:
             if j <= peakhours():
-                print(f"Metro to Vaishalli and from Vaishalli will reach in {j+peakhours()} min")
+                print(f"Metro to Dwarka Sector 21 and to Vaishalli will reach in {j+peakhours()} min")
             else:
-                print(f"Metro to Vaishalli and from Vaishalli will reach in {j-peakhours()} min")
+                print(f"Metro to Dwarka Sector 21 and to Vaishalli will reach in {j-peakhours()} min")
 if bluetype == 'b':
     if delay>=n:    #fixture if line is blueb
         j = delay-n
-        print(f"Metro to Vaishalli and from Vaishalli will reach in {j} min")
+        print(f"Metro to Vaishalli and to Dwarka Sector 21 will reach in {j} min")
         if findindex(line,station) < 33:
             if j <= peakhours():
-                print(f"Metro to Noida and from Noida will reach in {j+peakhours()} min")
+                print(f"Metro to Dwarka Sector 21 and to Noida Electronic City will reach in {j+peakhours()} min")
             else:
-                print(f"Metro to Noida and from Noida will reach in {j-peakhours()} min")
+                print(f"Metro to Dwarka Sector 21 and to Noida Electronic City will reach in {j-peakhours()} min")
     else:
         j = peakhours()+delay -n
-        print(f"Metro to Vaishalli and from Vaishalli will reach in {j} min")
+        print(f"Metro to Dwarka Sector 21 and to Vaishalli will reach in {j} min")
         if findindex(line,station) < 33:      #to check which side of yamuna user is on
             if j <= peakhours():
-                print(f"Metro to Noida and from Noida will reach in {j+peakhours()} min")
+                print(f"Metro to Dwarka Sector 21 and to Noida Electronic City will reach in {j+peakhours()} min")
             else:
-                print(f"Metro to Noida and from Noida will reach in {j-peakhours()} min")
+                print(f"Metro to Dwarka Sector 21 and to Noida Electronic City will reach in {j-peakhours()} min")
 if bluetype == None:
     if delay>=n:
         j = delay-n
-        print(f"Metro will reach in {j} min")
+        print(f"Metro going in both directions will reach in {j} min")
     else:
         j = peakhours()+delay -n
-        print(f"Metro will reach in {j} min")
+        print(f"Metro going in both directions will reach in {j} min")
 
 
 #search destination
 toreachline = input("Enter Destination line: ").strip().lower()
 toreachstation = input("Enter Destination: ").strip().title()
+finalstsindex = lineStationCheck(toreachline,toreachstation)
 
-m = findindex(line,station)
-k = findindex(toreachline,toreachstation)
+
 #to get optimum route   appneding station in interchnage list
 interlst = []
-
 if toreachline == 'red':
     if line == 'bluea' or line == 'blueb':
         interlst.append("Rajiv Chowk")
@@ -239,7 +244,7 @@ if toreachline =='bluea':
     if line == 'red':
         interlst.extend(["Kashmere Gate","Rajiv Chowk"])
     if line == 'blueb':
-        if k >= 33:
+        if finalstsindex >= 33:
             interlst.append('Yamuna Bank')
     if line == 'magenta':
         if findindex('magenta',toreachstation) <= 18 and findindex('magenta',toreachstation) >= 5:
@@ -255,7 +260,7 @@ if toreachline == 'blueb':
     if line == 'red':
         interlst.extend(["Kashmere Gate","Rajiv Chowk"])
     if line == 'bluea':
-        if k >= 33:
+        if finalstsindex >= 33:
             interlst.append('Yamuna Bank')
     if line == 'magenta':
         if findindex('magenta',toreachstation) <= 18 and findindex('magenta',toreachstation) >= 5:
@@ -289,9 +294,10 @@ if toreachline == 'magenta':
                 interlst.extend(["Yamuna Bank","Botanical Garden"])
             else:
                 interlst.append("Janakpuri West")
+
 #to get time for no interchange
 if len(interlst) == 0:
-    time = samelinetime(m,k,line)
+    time = samelinetime(stationindex,finalstsindex,line)
     timehr = time//60
     timemin = time%60
     if timernmin+timemin+j < 10:
@@ -351,9 +357,9 @@ else:
         o = samelinetime(findindex(inter2,interlst[0]),findindex(inter2,interlst[1]),inter2)
         newtime += o
         n = (newtime - 360)%peakhours()
-        lst5 = list(interchange[interlst[1]])    #interlst[1] == mandi house   lst5 = yellow,blue
-        lst5.remove(inter2)      #blue
-        inter2 =lst5[0]                #yellow
+        lst5 = list(interchange[interlst[1]])   
+        lst5.remove(inter2)      
+        inter2 =lst5[0]                
         dict4 = dictalllines[f"{toreachline}line"]
         delay,bluetype = incomingMetro(dictalllines[f"{toreachline}line"]["Approx_time_btw_stations"],findindex(toreachline,interlst[1]))
         if delay>=n:

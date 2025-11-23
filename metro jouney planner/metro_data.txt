@@ -1,16 +1,16 @@
 redline
 red_line_stations
-Shaheed Sthal (New Bus Adda),Hindon River,Arthala,Mohan Nagar,Shyam Park,Major Mohit Sharma,Raj Bagh,Shaheed Nagar,Dilshad Garden,Jhilmil,Mansarovar Park,Shahdara,Welcome,Seelampur,Shastri Park,Kashmere Gate,Tis Hazari,Pul Bangash,Pratap Nagar,Shastri Nagar,Inderlok,Kanhiya Nagar,Keshav Puram,Netaji Subhash Place,Kohat Enclave,Pitam Pura,Rohini East,Rohini West,Rithala
+Shaheed Sthal,Hindon River,Arthala,Mohan Nagar,Shyam Park,Major Mohit Sharma,Raj Bagh,Shaheed Nagar,Dilshad Garden,Jhilmil,Mansarovar Park,Shahdara,Welcome,Seelampur,Shastri Park,Kashmere Gate,Tis Hazari,Pul Bangash,Pratap Nagar,Shastri Nagar,Inderlok,Kanhiya Nagar,Keshav Puram,Netaji Subhash Place,Kohat Enclave,Pitam Pura,Rohini East,Rohini West,Rithala
 Approx_time_btw_stations
 (0,1,2,2,2,2,2,2,2,2,2,2,3,2,3,5,1,2,2,2,2,2,1,1,3,3,1,1,1)
 yellowline
 yellow_line_stations
-Samaypur Badli,Rohini Sector 18, 19,Haiderpur Badli Mor,Jahangirpuri,Adarsh Nagar,Azadpur,Model Town,GTB Nagar,Vishwa Vidyalaya,Vidhan Sabha,Civil Lines,Kashmere Gate,Chandni Chowk,Chawri Bazar,New Delhi,Rajiv Chowk,Patel Chowk,Central Secretariat,Udyog Bhawan,Lok Kalyan Marg,Jor Bagh,INA,AIIMS,Green Park,Hauz Khas,Malviya Nagar,Saket,Qutub Minar,Chhatarpur,Sultanpur,Ghitorni,Arjan Garh,Guru Dronacharya,Sikandarpur,MG Road,IFFCO Chowk,HUDA City Centre
+Samaypur Badli,Rohini Sector 18-19,Haiderpur Badli Mor,Jahangirpuri,Adarsh Nagar,Azadpur,Model Town,Gtb Nagar,Vishwa Vidyalaya,Vidhan Sabha,Civil Lines,Kashmere Gate,Chandni Chowk,Chawri Bazar,New Delhi,Rajiv Chowk,Patel Chowk,Central Secretariat,Udyog Bhawan,Lok Kalyan Marg,Jor Bagh,Ina,Aiims,Green Park,Hauz Khas,Malviya Nagar,Saket,Qutub Minar,Chhatarpur,Sultanpur,Ghitorni,Arjan Garh,Guru Dronacharya,Sikandarpur,Mg Road,Iffco Chowk,Huda City Centre
 Approx_time_btw_stations
-(0,3,4,3,3,2,1,1,1,1,2,1,1,1,2,3,3,2,1,1,2,3,3,3,2,2,1,1,1,1,1,1,1,2,3,4)
+(0,3,3,3,2,1,2,2,1,2,1,1,2,2,3,3,2,1,1,2,3,3,3,2,2,1,1,1,1,2,1,1,2,3,4)
 magentaline
 magenta_line_stations
-Janakpuri West,Dabri Mor,Dashrath Puri,Palam,Sadar Bazar Cantonment,Terminal 1 IGI Airport,Shankar Vihar,Vasant Vihar,Munirka,RK Puram,IIT Delhi,Hauz Khas,Panchsheel Park,Chirag Delhi,Greater Kailash,Nehru Enclave,Kalkaji Mandir,Okhla NSIC,Sukhdev Vihar,Jamia Millia Islamia,Okhla Vihar,Jasola Vihar Shaheen Bagh,Kalindi Kunj,Okhla Bird Sanctuary
+Janakpuri West,Dabri Mor,Dashrath Puri,Palam,Sadar Bazar Cantonment,Terminal 1 Igi Airport,Shankar Vihar,Vasant Vihar,Munirka,Rk Puram,Iit Delhi,Hauz Khas,Panchsheel Park,Chirag Delhi,Greater Kailash,Nehru Enclave,Kalkaji Mandir,Okhla Nsic,Sukhdev Vihar,Jamia Millia Islamia,Okhla Vihar,Jasola Vihar Shaheen Bagh,Kalindi Kunj,Okhla Bird Sanctuary
 Approx_time_btw_stations
 (0,3,4,4,4,5,5,2,2,2,2,1,3,3,3,2,2,1,3,3,2,3,3,2)
 bluealine
