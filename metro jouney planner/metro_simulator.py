@@ -150,6 +150,10 @@ stationindex = lineStationCheck(line,station)
 timernhr,timernmin = map(int,input("Please enter the time Right now(in 24hr clock): (HH:MM) => ").split(":"))
 timefine = False
 while timefine == False:      #checking if time format is fine
+    if type(timernhr) != int or type(timernmin) != int:
+        print("Please input correct time format")
+        timernhr,timernmin = map(int,input("Please enter the time Right now(in 24hr clock): (HH:MM) => ").split(":"))
+        timefine = False
     if timernhr > 24 or timernhr <0:  
         print("Please input correct time format")
         timernhr,timernmin = map(int,input("Please enter the time Right now(in 24hr clock): (HH:MM) => ").split(":"))
@@ -216,6 +220,10 @@ if bluetype == None:
         j = peakhours()+delay -n
         print(f"Metro going in both directions will reach in {j} min")
 
+#asking user to continue
+cont = input("Do you want to go somewhere? I can help you. (Y/N): ")
+if cont == 'N':
+    exit()
 
 #search destination
 toreachline = input("Enter Destination line: ").strip().lower()
@@ -223,20 +231,45 @@ toreachstation = input("Enter Destination: ").strip().title()
 finalstsindex = lineStationCheck(toreachline,toreachstation)
 
 
-#to get optimum route   appneding station in interchnage list
+#to get optimum route appneding station in interchnage list
 interlst = []
 if toreachline == 'red':
     if line == 'bluea' or line == 'blueb':
         interlst.append("Rajiv Chowk")
         interlst.append("Kashmere Gate")
     if line == 'magenta':
-        interlst.append("Hauz Khas")
+        if stationindex <3:
+            interlst.extend(["Janakpuri West","Rajiv Chowk",'Kashmere Gate'])
+        elif stationindex >20:
+            interlst.extend(["Botanical Garden","Rajiv Chowk",'Kashmere Gate'])
+        else:
+            interlst.extend(["Hauz Khas","Kashmere Gate"])
+    if line == 'yellow':
         interlst.append("Kashmere Gate")
 if toreachline == 'yellow':
-    if line == 'bluea' or line == 'blueb':
-        interlst.append("Rajiv Chowk")
-    if line == 'magenta':
-        interlst.append("Hauz Khas")
+    if finalstsindex < 16:
+        if line == 'bluea' or line == 'blueb':
+            interlst.append("Rajiv Chowk")
+        if line == 'magenta':
+            if stationindex <3:
+                interlst.extend(["Janakpuri West","Rajiv Chowk"])
+            elif stationindex >20:
+                interlst.extend(["Botanical Garden","Rajiv Chowk"])
+            else: 
+                interlst.append("Hauz Khas")
+    if finalstsindex > 25:
+        if line == 'magenta':
+            interlst.append("Hauz Khas")
+        if line == 'bluea':
+            if stationindex > 39:
+                interlst.extend(["Botanical Garden","Hauz Khas"])
+            if stationindex <18:
+                interlst.extend(["Janakpuri West","Hauz Khas"])
+    else:
+        if line == 'magneta':
+            interlst.append("Hauz Khas")
+        if line == 'bluea' or line == 'blueb':
+            interlst.append("Rajiv Chowk")
     if line == 'red':
         interlst.append("Kashmere Gate")
 if toreachline =='bluea':
@@ -393,14 +426,23 @@ else:
             print(f"You shall reach your destination by {newtime//60}:{newtime%60}")
     
     #to get time for 3 interchange
-    if interlst == ["Kashmere Gate","Rajiv Chowk","Janakpuri West"]:
-        g = samelinetime(findindex('red',station),findindex('red','Kashmere Gate'),'red')
+    if len(interlst) == 3:    
+        
+        g = samelinetime(findindex(line,station),findindex(line,interlst[0]),line)
         newtime = timern + g
         if newtime > 1380:
             print("Sorry, with the time you plan to depart, you cannot reach your destination as metro service stops at 23:00")
             exit()
         n = (newtime - 360)%peakhours()
-        delay,bluetype = incomingMetro(dictalllines['redline']["Approx_time_btw_stations"],15)
+        lst5 = list(interchange[interlst[0]])
+        lst5.remove(line)
+        if line == 'bluea' and interlst[0] != 'Yamuna Bank':
+            lst5.remove('blueb')
+        if line == 'blueb' and interlst[0] != 'Yamuna Bank':
+            lst5.remove('bluea')
+        inter2 =lst5[0]
+        dict4 = dictalllines[f"{inter2}line"]
+        delay,bluetype = incomingMetro(dictalllines[f"{inter2}line"]["Approx_time_btw_stations"],findindex(lst5[0],interlst[0]))
         if delay>=n:
             j = delay-n
         else:
@@ -410,50 +452,57 @@ else:
         else: 
             excess = peakhours()+j-5
         newtime += excess
-        g = samelinetime(findindex('yellow','Kashmere Gate'),findindex('yellow','Rajiv Chowk'),'yellow')
-        newtime += g
-        if newtime > 1380:
-            print("Sorry, with the time you plan to depart, you cannot reach your destination as metro service stops at 23:00")
-            exit()
-        n = (newtime - 360)%peakhours()
-        delay,bluetype = incomingMetro(dictalllines['bluealine']["Approx_time_btw_stations"],28)
-        if delay>=n:
-            j = delay-n
-        else:
-            j = peakhours()+delay -n
-        if j >= 5:
-            excess = j-5
-        else: 
-            excess = peakhours()+j-5
-        newtime += excess
-        g = samelinetime(findindex('bluea','Rajiv Chowk'),findindex('bluea','Janakpuri West'),'bluea')
-        newtime += g
-        if newtime > 1380:
-            print("Sorry, with the time you plan to depart, you cannot reach your destination as metro service stops at 23:00")
-            exit()
-        n = (newtime - 360)%peakhours()
-        delay,bluebtype = incomingMetro(dictalllines['magentaline']["Approx_time_btw_stations"],0)
-        if delay>=n:
-            j = delay-n
-        else:
-            j = peakhours()+delay -n
-        if j >= 5:
-            excess = j-5
-        else: 
-            excess = peakhours()+j-5
-        newtime += excess
-        o = samelinetime(findindex('magenta','Janakpuri West'),findindex('magenta',toreachstation),'magenta')
+        o = samelinetime(findindex(inter2,interlst[0]),findindex(inter2,interlst[1]),inter2)
         newtime += o
-        
+        if newtime > 1380:
+            print("Sorry, with the time you plan to depart, you cannot reach your destination as metro service stops at 23:00")
+            exit()
+        n = (newtime - 360)%peakhours()
+        lst5 = list(interchange[interlst[1]])   
+        lst5.remove(inter2)      
+        inter2 =lst5[0]                
+        dict4 = dictalllines[f"{inter2}line"]
+        delay,bluetype = incomingMetro(dictalllines[f"{inter2}line"]["Approx_time_btw_stations"],findindex(toreachline,interlst[2]))
+        if delay>=n:
+            j = delay-n
+        else:
+            j = peakhours()+delay -n
+        if j >= 5:
+            excess = j-5
+        else: 
+            excess = peakhours()+j-5
+        newtime += excess
+        o = samelinetime(findindex(inter2,interlst[1]),findindex(inter2,interlst[2]),inter2)
+        newtime += o
+        if newtime > 1380:
+            print("Sorry, with the time you plan to depart, you cannot reach your destination as metro service stops at 23:00")
+            exit()
+        n = (newtime - 360)%peakhours()
+        lst5 = list(interchange[interlst[2]])   
+        lst5.remove(inter2)      
+        inter2 =lst5[0]                
+        dict4 = dictalllines[f"{toreachline}line"]
+        delay,bluetype = incomingMetro(dictalllines[f"{toreachline}line"]["Approx_time_btw_stations"],findindex(toreachline,interlst[2]))
+        if delay>=n:
+            j = delay-n
+        else:
+            j = peakhours()+delay -n
+        if j >= 5:
+            excess = j-5
+        else: 
+            excess = peakhours()+j-5
+        newtime += excess
+        o = samelinetime(findindex(toreachline,interlst[2]),findindex(toreachline,toreachstation),toreachline)
+        newtime += o
         if len(str(newtime%60)) == 1:
-            print(f"You will have to interchange at Kashmere Gate")
-            print(f"Then interchange at Rajiv Chowk")
-            print(f"Then interchange at Janakpuri West")
+            print(f"You will have to interchange at {interlst[0]}")
+            print(f"Then interchange at {interlst[1]}")
+            print(f"Then interchange at {interlst[2]}")
             print(f"You shall reach your destination by {newtime//60}:0{newtime%60}")
         else:
-            print(f"You will have to interchange at Kashmere Gate")
-            print(f"Then interchange at Rajiv Chowk")
-            print(f"Then interchange at Janakpuri West")
+            print(f"You will have to interchange at {interlst[0]}")
+            print(f"Then interchange at {interlst[1]}")
+            print(f"Then interchange at {interlst[2]}")
             print(f"You shall reach your destination by {newtime//60}:{newtime%60}")
 
 #final total fare
