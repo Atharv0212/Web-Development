@@ -1,4 +1,167 @@
 #functions
+def shortestRouteInterchanges(startline,endline):
+    '''
+    return interchange list if shortest route / shortest time is required
+    '''
+    interlst = []
+    if endline == 'red':
+        if startline == 'bluea' or startline == 'blueb':
+            interlst.append("Rajiv Chowk")
+            interlst.append("Kashmere Gate")
+        if startline == 'magenta':
+            if stationindex <3:
+                interlst.extend(["Janakpuri West","Rajiv Chowk",'Kashmere Gate'])
+            elif stationindex >20:
+                interlst.extend(["Botanical Garden","Rajiv Chowk",'Kashmere Gate'])
+            else:
+                    interlst.extend(["Hauz Khas","Kashmere Gate"])
+        if startline == 'yellow':
+            interlst.append("Kashmere Gate")
+    if endline == 'yellow':
+        if finalstsindex < 16:
+            if startline == 'bluea' or startline == 'blueb':
+                interlst.append("Rajiv Chowk")
+            if startline == 'magenta':
+                if stationindex <3:
+                    interlst.extend(["Janakpuri West","Rajiv Chowk"])
+                elif stationindex >20:
+                    interlst.extend(["Botanical Garden","Rajiv Chowk"])
+                else: 
+                    interlst.append("Hauz Khas")
+        if finalstsindex > 25:
+            if startline == 'magenta':
+                interlst.append("Hauz Khas")
+            if startline == 'bluea':
+                if stationindex > 39:
+                    interlst.extend(["Botanical Garden","Hauz Khas"])
+                if stationindex <18:
+                    interlst.extend(["Janakpuri West","Hauz Khas"])
+        else:
+            if startline == 'magneta':
+                interlst.append("Hauz Khas")
+            if startline == 'bluea' or startline == 'blueb':
+                interlst.append("Rajiv Chowk")
+        if startline == 'red':
+            interlst.append("Kashmere Gate")
+    if endline =='bluea':
+        if startline == 'yellow':
+            interlst.append('Rajiv Chowk')
+        if startline == 'red':
+            interlst.extend(["Kashmere Gate","Rajiv Chowk"])
+        if startline == 'blueb':
+            if finalstsindex >= 33:
+                interlst.append('Yamuna Bank')
+        if startline == 'magenta':
+            if findindex('magenta',toreachstation) <= 18 and findindex('magenta',toreachstation) >= 5:
+                interlst.extend(["Hauz Khas","Rajiv Chowk"])
+            else:
+                if findindex('magenta',toreachstation) > 18:
+                    interlst.extend(["Botanical Garden","Yamuna Bank"])
+                else:
+                    interlst.append("Janakpuri West")
+    if endline == 'blueb':
+        if startline == 'yellow':
+            interlst.append('Rajiv Chowk')
+        if startline == 'red':
+            interlst.extend(["Kashmere Gate","Rajiv Chowk"])
+        if startline == 'bluea':
+            if finalstsindex >= 33:
+                interlst.append('Yamuna Bank')
+        if startline == 'magenta':
+            if findindex('magenta',toreachstation) <= 18 and findindex('magenta',toreachstation) >= 5:
+                interlst.extend(["Hauz Khas","Rajiv Chowk"])
+            else:
+                if findindex('magenta',toreachstation) > 18:
+                    interlst.extend(["Botanical Garden","Yamuna Bank"])
+                else:
+                    interlst.append("Janakpuri West")
+    if endline == 'magenta':
+        if startline == 'red':
+            if findindex('magenta',toreachstation) <= 5:
+                interlst.extend(["Kashmere Gate","Rajiv Chowk","Janakpuri West"])
+            else:
+                interlst.extend(["Kashmere Gate","Hauz Khas"])
+        if startline == 'yellow':
+            interlst.append("Hauz Khas")
+        if startline == 'bluea':
+            if findindex('bluea',toreachstation) <= 34 and findindex('bluea',toreachstation) >= 20:
+                interlst.extend(["Rajiv Chowk","Hauz Khas"])
+            else:
+                if findindex('bluea',toreachstation) > 34:
+                    interlst.append("Botanical Garden")
+                else:
+                    interlst.append("Janakpuri West")
+        if startline == 'blueb':
+            if findindex('blueb',toreachstation) <= 34 and findindex('blueb',toreachstation) >= 20:
+                interlst.extend(["Rajiv Chowk","Hauz Khas"])
+            else:
+                if findindex('blueb',toreachstation) > 34:
+                    interlst.extend(["Yamuna Bank","Botanical Garden"])
+                else:
+                    interlst.append("Janakpuri West")
+    return interlst
+
+def minimuminterchange(startline,endline):
+    '''
+    return a list of interchanges if minimum interchnage is the only condition.
+    '''
+    newlst = []
+    if endline == 'red':
+        if startline == 'yellow':
+            newlst.append("Kashmere Gate")
+        if startline == 'magenta':
+            newlst.extend(["Hauz Khas","Kashmere Gate"])
+        if startline == 'bluea' or startline == 'blueb':
+            newlst.extend(['Rajiv Chowk',"Kashmere Gate"])
+    
+    if endline == 'yellow':
+        if startline == 'red':
+            newlst.append("Kashmere Gate")
+        if startline == 'magenta':
+            newlst.append("Hauz Khas")
+        if startline == 'bluea' or startline == 'blueb':
+            newlst.append('Rajiv Chowk') 
+    
+    if endline == 'magenta':
+        if startline == 'red':
+            newlst.extend(["Kashmere Gate","Hauz Khas"])
+        if startline == 'yellow':
+            newlst.append("Hauz Khas")
+        if startline == 'bluea' or startline == 'blueb':
+            if finalstsindex < 25:
+                newlst.append("Janakpuri West")
+            else:
+                newlst.append("Botanical Garden")
+    
+    if endline == 'bluea':
+        if startline == 'red':
+            newlst.extend("Kashmere Gate","Rajiv Chowk")
+        if startline == 'yellow':
+            newlst.append("Rajiv Chowk")
+        if startline == 'blueb':
+            if stationindex > 33:
+                newlst.append("Yamuna Bank")
+        if startline == 'magenta':
+            if stationindex > 25:
+                newlst.append("Botanical Garden")
+            else:
+                newlst.append("Janakpuri West")
+    
+    if endline == 'blueb':
+        if startline == 'red':
+            newlst.extend("Kashmere Gate","Rajiv Chowk")
+        if startline == 'yellow':
+            newlst.append("Rajiv Chowk")
+        if startline == 'bluea':
+            if stationindex > 33:
+                newlst.append("Yamuna Bank")
+        if startline == 'magenta':
+            if stationindex > 25:
+                newlst.append("Botanical Garden","Yamuna Bank")
+            else:
+                newlst.append("Janakpuri West")
+    return newlst
+
 def farecalc():
     '''
     Returns the amount of fare for a particular route.
@@ -230,104 +393,12 @@ toreachline = input("Enter Destination line: ").strip().lower()
 toreachstation = input("Enter Destination: ").strip().title()
 finalstsindex = lineStationCheck(toreachline,toreachstation)
 
-
-#to get optimum route appneding station in interchnage list
-interlst = []
-if toreachline == 'red':
-    if line == 'bluea' or line == 'blueb':
-        interlst.append("Rajiv Chowk")
-        interlst.append("Kashmere Gate")
-    if line == 'magenta':
-        if stationindex <3:
-            interlst.extend(["Janakpuri West","Rajiv Chowk",'Kashmere Gate'])
-        elif stationindex >20:
-            interlst.extend(["Botanical Garden","Rajiv Chowk",'Kashmere Gate'])
-        else:
-            interlst.extend(["Hauz Khas","Kashmere Gate"])
-    if line == 'yellow':
-        interlst.append("Kashmere Gate")
-if toreachline == 'yellow':
-    if finalstsindex < 16:
-        if line == 'bluea' or line == 'blueb':
-            interlst.append("Rajiv Chowk")
-        if line == 'magenta':
-            if stationindex <3:
-                interlst.extend(["Janakpuri West","Rajiv Chowk"])
-            elif stationindex >20:
-                interlst.extend(["Botanical Garden","Rajiv Chowk"])
-            else: 
-                interlst.append("Hauz Khas")
-    if finalstsindex > 25:
-        if line == 'magenta':
-            interlst.append("Hauz Khas")
-        if line == 'bluea':
-            if stationindex > 39:
-                interlst.extend(["Botanical Garden","Hauz Khas"])
-            if stationindex <18:
-                interlst.extend(["Janakpuri West","Hauz Khas"])
-    else:
-        if line == 'magneta':
-            interlst.append("Hauz Khas")
-        if line == 'bluea' or line == 'blueb':
-            interlst.append("Rajiv Chowk")
-    if line == 'red':
-        interlst.append("Kashmere Gate")
-if toreachline =='bluea':
-    if line == 'yellow':
-        interlst.append('Rajiv Chowk')
-    if line == 'red':
-        interlst.extend(["Kashmere Gate","Rajiv Chowk"])
-    if line == 'blueb':
-        if finalstsindex >= 33:
-            interlst.append('Yamuna Bank')
-    if line == 'magenta':
-        if findindex('magenta',toreachstation) <= 18 and findindex('magenta',toreachstation) >= 5:
-            interlst.extend(["Hauz Khas","Rajiv Chowk"])
-        else:
-            if findindex('magenta',toreachstation) > 18:
-                interlst.extend(["Botanical Garden","Yamuna Bank"])
-            else:
-                interlst.append("Janakpuri West")
-if toreachline == 'blueb':
-    if line == 'yellow':
-        interlst.append('Rajiv Chowk')
-    if line == 'red':
-        interlst.extend(["Kashmere Gate","Rajiv Chowk"])
-    if line == 'bluea':
-        if finalstsindex >= 33:
-            interlst.append('Yamuna Bank')
-    if line == 'magenta':
-        if findindex('magenta',toreachstation) <= 18 and findindex('magenta',toreachstation) >= 5:
-            interlst.extend(["Hauz Khas","Rajiv Chowk"])
-        else:
-            if findindex('magenta',toreachstation) > 18:
-                interlst.extend(["Botanical Garden","Yamuna Bank"])
-            else:
-                interlst.append("Janakpuri West")
-if toreachline == 'magenta':
-    if line == 'red':
-        if findindex('magenta',toreachstation) <= 5:
-            interlst.extend(["Kashmere Gate","Rajiv Chowk","Janakpuri West"])
-        else:
-            interlst.extend(["Kashmere Gate","Hauz Khas"])
-    if line == 'yellow':
-        interlst.append("Hauz Khas")
-    if line == 'bluea':
-        if findindex('bluea',toreachstation) <= 34 and findindex('bluea',toreachstation) >= 20:
-            interlst.extend(["Rajiv Chowk","Hauz Khas"])
-        else:
-            if findindex('bluea',toreachstation) > 34:
-                interlst.append("Botanical Garden")
-            else:
-                interlst.append("Janakpuri West")
-    if line == 'blueb':
-        if findindex('blueb',toreachstation) <= 34 and findindex('blueb',toreachstation) >= 20:
-            interlst.extend(["Rajiv Chowk","Hauz Khas"])
-        else:
-            if findindex('blueb',toreachstation) > 34:
-                interlst.extend(["Yamuna Bank","Botanical Garden"])
-            else:
-                interlst.append("Janakpuri West")
+#asking if they want shortest route or least interchange route
+r = input("Which route do you want? (S: Shortest Route M: Minimum Interchange)")
+if r == 'S':
+    interlst = shortestRouteInterchanges(line,toreachline)
+elif r == 'M':
+    interlst = minimuminterchange(line,toreachline)
 
 #to get time for no interchange
 if len(interlst) == 0:
