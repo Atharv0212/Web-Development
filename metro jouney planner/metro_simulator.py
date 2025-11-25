@@ -1,4 +1,8 @@
 #functions
+def togetwhichdelay(time,fromsts,tosts):
+    x = time%peakhours()
+    
+
 def shortestRouteInterchanges(startline,endline):
     '''
     return interchange list if shortest route / shortest time is required
@@ -28,6 +32,8 @@ def shortestRouteInterchanges(startline,endline):
                     interlst.extend(["Botanical Garden","Rajiv Chowk"])
                 else: 
                     interlst.append("Hauz Khas")
+            if startline == 'red':
+                interlst.append("Kashmere Gate")
         if finalstsindex > 25:
             if startline == 'magenta':
                 interlst.append("Hauz Khas")
@@ -36,13 +42,15 @@ def shortestRouteInterchanges(startline,endline):
                     interlst.extend(["Botanical Garden","Hauz Khas"])
                 if stationindex <18:
                     interlst.extend(["Janakpuri West","Hauz Khas"])
+            if startline == 'red':
+                interlst.append("Kashmere Gate")
         else:
             if startline == 'magneta':
                 interlst.append("Hauz Khas")
             if startline == 'bluea' or startline == 'blueb':
                 interlst.append("Rajiv Chowk")
-        if startline == 'red':
-            interlst.append("Kashmere Gate")
+            if startline == 'red':
+                interlst.append("Kashmere Gate")
     if endline =='bluea':
         if startline == 'yellow':
             interlst.append('Rajiv Chowk')
@@ -52,11 +60,11 @@ def shortestRouteInterchanges(startline,endline):
             if finalstsindex >= 33:
                 interlst.append('Yamuna Bank')
         if startline == 'magenta':
-            if findindex('magenta',toreachstation) <= 18 and findindex('magenta',toreachstation) >= 5:
+            if stationindex <= 18 and stationindex >= 5:
                 interlst.extend(["Hauz Khas","Rajiv Chowk"])
             else:
-                if findindex('magenta',toreachstation) > 18:
-                    interlst.extend(["Botanical Garden","Yamuna Bank"])
+                if stationindex > 20:
+                    interlst.append("Botanical Garden")
                 else:
                     interlst.append("Janakpuri West")
     if endline == 'blueb':
@@ -68,11 +76,14 @@ def shortestRouteInterchanges(startline,endline):
             if finalstsindex >= 33:
                 interlst.append('Yamuna Bank')
         if startline == 'magenta':
-            if findindex('magenta',toreachstation) <= 18 and findindex('magenta',toreachstation) >= 5:
+            if stationindex <= 18 and stationindex >= 5:
                 interlst.extend(["Hauz Khas","Rajiv Chowk"])
             else:
-                if findindex('magenta',toreachstation) > 18:
-                    interlst.extend(["Botanical Garden","Yamuna Bank"])
+                if stationindex > 20:
+                    if finalstsindex > 33:
+                        interlst.extend(["Botanical Garden","Yamuna Bank"])
+                    else:
+                        interlst.append("Botanical Garden")
                 else:
                     interlst.append("Janakpuri West")
     if endline == 'magenta':
@@ -131,7 +142,13 @@ def minimuminterchange(startline,endline):
             if finalstsindex < 25:
                 newlst.append("Janakpuri West")
             else:
-                newlst.append("Botanical Garden")
+                if startline == 'bluea':
+                    newlst.append("Botanical Garden")
+                if startline == 'blueb':
+                    if stationindex > 33:
+                        newlst.extend("Yamuna Vihar","Botanical Garden")
+                    else:
+                        newlst.append("Botanical Garden")
     
     if endline == 'bluea':
         if startline == 'red':
@@ -171,7 +188,7 @@ def farecalc():
         fare = 20
     else:
         p = x - 10
-        fare = 5*p*0.5
+        fare = p*0.5 + 20
     return fare
     
 
@@ -239,6 +256,7 @@ def incomingMetro(lst,sts):
     '''
     returns the delay the metro makes to reach a particular platform, can manage also for blue line.
     '''
+    delaylst = {}
     n = sum(lst[:sts+1]) 
     if lst == (8,3,3,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,3,2,2,2,3,2,2,2,2,2,2,2,2,2,2,2,3,2,2,3,2,2):
         x = n%(peakhours()*2)
@@ -249,8 +267,81 @@ def incomingMetro(lst,sts):
         name = 'b'
     else:  
         x = n%peakhours()
+        if x == 0:
+            delaylst[0] = (0,0)
+            delaylst[1] = (1,1)
+            delaylst[2] = (2,2)
+            delaylst[3] = (3,3)
+            delaylst[4] = (4,4)
+            delaylst[5] = (5,5)
+            delaylst[6] = (6,6)
+            delaylst[7] = (7,7)
+        if x == 1:
+            delaylst[0] = (1,7)
+            delaylst[1] = (0,6)
+            delaylst[2] = (7,5)
+            delaylst[3] = (6,4)
+            delaylst[4] = (5,3)
+            delaylst[5] = (4,2)
+            delaylst[6] = (3,1)
+            delaylst[7] = (2,0)
+        if x == 2:
+            delaylst[0] = (2,6)
+            delaylst[1] = (1,5)
+            delaylst[2] = (0,4)
+            delaylst[3] = (7,3)
+            delaylst[4] = (6,2)
+            delaylst[5] = (5,1)
+            delaylst[6] = (4,0)
+            delaylst[7] = (3,7)
+        if x == 3:
+            delaylst[0] = (3,5)
+            delaylst[1] = (2,4)
+            delaylst[2] = (1,3)
+            delaylst[3] = (0,2)
+            delaylst[4] = (7,1)
+            delaylst[5] = (6,0)
+            delaylst[6] = (5,7)
+            delaylst[7] = (4,6)
+        if x == 4:
+            delaylst[0] = (4,4)
+            delaylst[1] = (3,3)
+            delaylst[2] = (2,2)
+            delaylst[3] = (1,1)
+            delaylst[4] = (0,0)
+            delaylst[5] = (7,7)
+            delaylst[6] = (6,6)
+            delaylst[7] = (5,5)
+        if x == 5:
+            delaylst[0] = (5,3)
+            delaylst[1] = (4,2)
+            delaylst[2] = (3,1)
+            delaylst[3] = (2,0)
+            delaylst[4] = (1,7)
+            delaylst[5] = (0,6)
+            delaylst[6] = (7,5)
+            delaylst[7] = (6,4)
+        if x == 6:
+            delaylst[0] = (6,2)
+            delaylst[1] = (5,1)
+            delaylst[2] = (4,0)
+            delaylst[3] = (3,7)
+            delaylst[4] = (2,6)
+            delaylst[5] = (1,5)
+            delaylst[6] = (0,4)
+            delaylst[7] = (7,3)
+        if x == 7:
+            delaylst[0] = (7,1)
+            delaylst[1] = (6,0)
+            delaylst[2] = (5,7)
+            delaylst[3] = (4,6)
+            delaylst[4] = (3,5)
+            delaylst[5] = (2,4)
+            delaylst[6] = (1,3)
+            delaylst[7] = (0,2)
+            
         name = None
-    return x , name
+    return delaylst , name
 
 
 with open("metro_data.txt",'r') as f:
@@ -341,50 +432,67 @@ if newtime >= 1380:
 #outputting when the metro will reach
 n = (timern - 360)%peakhours()
 delay,bluetype = incomingMetro(dictalllines[f"{line}line"]["Approx_time_btw_stations"],stationindex)
+zeroindexdelay = delay[n][0]
+lastindexdelay = delay[n][1]
 if bluetype == 'a':  #fixture if line is blueb
     if delay>=n:
-        j = delay-n
-        print(f"Metro to Noida Electronic City and to Dwarka Sector 21 will reach in {j} minutes")
+        j = zeroindexdelay-n
+        print(f"Metro to Noida Electronic City will reach in {lastindexdelay-n}min and to Dwarka Sector 21 will reach in {zeroindexdelay-n} minutes")
+        print(f"Subsequent metros in {lastindexdelay-n+peakhours()}min + {lastindexdelay-n+2*peakhours()}min ...")
         if findindex(line,station) < 33: #to check which side of yamuna user is on
             if j <= peakhours():
-                print(f"Metro to Dwarka Sector 21 and to Vaishalli will reach in {j+peakhours()} minutes")
+                print(f"Metro to Dwarka Sector 21 will reach in {zeroindexdelay-n + peakhours()}min and to Vaishalli will reach in {j+peakhours()} minutes")
+                print(f"Subsequent metros in {lastindexdelay-n+2*peakhours()}min + {lastindexdelay-n+3*peakhours()}min ...")
             else:
-                print(f"Metro to Dwarka Sector 21 and to Vaishalli will reach in {j-peakhours()} minutes")
+                print(f"Metro to Dwarka Sector 21 will reach in {zeroindexdelay-n - peakhours()}min and to Vaishalli will reach in {j-peakhours()} minutes")
+                print(f"Subsequent metros in {lastindexdelay-n}min + {lastindexdelay-n+peakhours()}min ...")
     else:
         j = peakhours()+delay -n
-        print(f"Metro to Noida Electronic City and to Dwarka Sector 21 will reach in {j} min")
+        print(f"Metro to Noida Electronic City will reach in {lastindexdelay-n}min and to Dwarka Sector 21 will reach in {j} min")
+        print(f"Subsequent metros in {lastindexdelay-n+peakhours()}min + {lastindexdelay-n+2*peakhours()}min ...")
         if findindex(line,station) < 33:
             if j <= peakhours():
-                print(f"Metro to Dwarka Sector 21 and to Vaishalli will reach in {j+peakhours()} min")
+                print(f"Metro to Dwarka Sector 21 will reach in {zeroindexdelay-n + peakhours()}min and to Vaishalli will reach in {j+peakhours()} min")
+                print(f"Subsequent metros in {lastindexdelay-n+2*peakhours()}min + {lastindexdelay-n+3*peakhours()}min ...")
             else:
-                print(f"Metro to Dwarka Sector 21 and to Vaishalli will reach in {j-peakhours()} min")
+                print(f"Metro to Dwarka Sector 21 will reach in {zeroindexdelay-n - peakhours()}min and to Vaishalli will reach in {j-peakhours()} min")
+                print(f"Subsequent metros in {lastindexdelay-n}min + {lastindexdelay-n+peakhours()}min ...")
 if bluetype == 'b':
     if delay>=n:    #fixture if line is blueb
         j = delay-n
-        print(f"Metro to Vaishalli and to Dwarka Sector 21 will reach in {j} min")
+        print(f"Metro to Vaishalli will reach in {lastindexdelay-n}min and to Dwarka Sector 21 will reach in {j} min")
+        print(f"Subsequent metros in {lastindexdelay-n+peakhours()}min + {lastindexdelay-n+2*peakhours()}min ...")
         if findindex(line,station) < 33:
             if j <= peakhours():
-                print(f"Metro to Dwarka Sector 21 and to Noida Electronic City will reach in {j+peakhours()} min")
+                print(f"Metro to Dwarka Sector 21 will reach in {zeroindexdelay-n + peakhours()}min and to Noida Electronic City will reach in {j+peakhours()} min")
+                print(f"Subsequent metros in {lastindexdelay-n+2*peakhours()}min + {lastindexdelay-n+3*peakhours()}min ...")
             else:
-                print(f"Metro to Dwarka Sector 21 and to Noida Electronic City will reach in {j-peakhours()} min")
+                print(f"Metro to Dwarka Sector 21 will reach in {zeroindexdelay-n - peakhours()}min and to Noida Electronic City will reach in {j-peakhours()} min")
+                print(f"Subsequent metros in {lastindexdelay-n}min + {lastindexdelay-n+peakhours()}min ...")
     else:
         j = peakhours()+delay -n
-        print(f"Metro to Dwarka Sector 21 and to Vaishalli will reach in {j} min")
+        print(f"Metro to Dwarka Sector 21 will reach in {zeroindexdelay-n}min and to Vaishalli will reach in {j} min")
+        print(f"Subsequent metros in {lastindexdelay-n+peakhours()}min + {lastindexdelay-n+2*peakhours()}min ...")
         if findindex(line,station) < 33:      #to check which side of yamuna user is on
             if j <= peakhours():
-                print(f"Metro to Dwarka Sector 21 and to Noida Electronic City will reach in {j+peakhours()} min")
+                print(f"Metro to Dwarka Sector 21 will reach in {zeroindexdelay-n + peakhours()}min and to Noida Electronic City will reach in {j+peakhours()} min")
+                print(f"Subsequent metros in {lastindexdelay-n+2*peakhours()}min + {lastindexdelay-n+3*peakhours()}min ...")
             else:
-                print(f"Metro to Dwarka Sector 21 and to Noida Electronic City will reach in {j-peakhours()} min")
+                print(f"Metro to Dwarka Sector 21 will reach in {zeroindexdelay-n - peakhours()}min and to Noida Electronic City will reach in {j-peakhours()} min")
+                print(f"Subsequent metros in {lastindexdelay-n}min + {lastindexdelay-n+peakhours()}min ...")
 if bluetype == None:
-    if delay>=n:
-        j = delay-n
-        print(f"Metro going in both directions will reach in {j} min")
+    if zeroindexdelay>=n:
+        j = zeroindexdelay-n
+        print(f"Metro going to {dictalllines[f"{line}line"][f"{line}_line_stations"][0]} will reach in {zeroindexdelay-n}min ")
+        print(f"Metro going to {dictalllines[f"{line}line"][f"{line}_line_stations"][-1]} will reach in {lastindexdelay-n}min ")
+        print(f'Subsquent metros in {zeroindexdelay-n+peakhours()}min, {zeroindexdelay-n+2*peakhours()}min...')
     else:
-        j = peakhours()+delay -n
-        print(f"Metro going in both directions will reach in {j} min")
-
+        j = peakhours()+zeroindexdelay -n
+        print(f"Metro going to {dictalllines[f"{line}line"][f"{line}_line_stations"][0]} will reach in {zeroindexdelay-n+peakhours()}min ")
+        print(f"Metro going to {dictalllines[f"{line}line"][f"{line}_line_stations"][-1]} will reach in {lastindexdelay-n+peakhours()}min ")
+        print(f'Subsquent metros in {zeroindexdelay-n+2*peakhours()}min, {zeroindexdelay-n+3*peakhours()}min...')
 #asking user to continue
-cont = input("Do you want to go somewhere? I can help you. (Y/N): ")
+cont = input("Do you want me to help plan your journey?. (Y/N): ")
 if cont == 'N':
     exit()
 
@@ -402,6 +510,18 @@ elif r == 'M':
 
 #to get time for no interchange
 if len(interlst) == 0:
+    n = (newtime - 360)%peakhours()
+    
+    delay,bluetype = incomingMetro(dictalllines[f"{toreachline}line"]["Approx_time_btw_stations"],findindex(toreachline,toreachstation))
+    c = delay[n]
+    if stationindex < finalstsindex:
+        delay = c[0]
+    else:
+        delay = c[1]
+    if delay>=n:
+        j = delay-n                #if we reach and interchange, before next metro comes, 
+    else:
+        j = peakhours()+delay -n
     time = samelinetime(stationindex,finalstsindex,line)
     timehr = time//60
     timemin = time%60
@@ -413,14 +533,31 @@ if len(interlst) == 0:
 
 else:
     if len(interlst) == 1:    #to get time for 1 interchange
+        n = (timern - 360)%peakhours()
+        
+        delay,bluetype = incomingMetro(dictalllines[f"{toreachline}line"]["Approx_time_btw_stations"],findindex(toreachline,toreachstation))
+        c = delay[n]
+        if stationindex < findindex(line,interlst[0]):
+            delay = c[0]
+        else:
+            delay = c[1]
+        if delay>=n:
+            j = delay-n                #if we reach and interchange, before next metro comes, 
+        else:
+            j = peakhours()+delay -n
         g = samelinetime(findindex(line,station),findindex(line,interlst[0]),line)
-        newtime = timern + g
+        newtime = timern + g +j
         if newtime > 1380:
             print("Sorry, with the time you plan to depart, you cannot reach your destination as metro service stops at 23:00")
             exit()
         n = (newtime - 360)%peakhours()
-        dict4 = dictalllines[f"{toreachline}line"]
+        
         delay,bluetype = incomingMetro(dictalllines[f"{toreachline}line"]["Approx_time_btw_stations"],findindex(toreachline,toreachstation))
+        c = delay[n]
+        if findindex(toreachline,interlst[0]) < findindex(toreachline,toreachstation):
+            delay = c[0]
+        else:
+            delay = c[1]
         if delay>=n:
             j = delay-n                #if we reach and interchange, before next metro comes, 
         else:
@@ -431,7 +568,7 @@ else:
             excess = peakhours()+j-5
         newtime += excess
         o = samelinetime(findindex(toreachline,interlst[0]),findindex(toreachline,toreachstation),toreachline)
-        newtime += o
+        newtime += o 
         if len(str(newtime%60)) == 1:
             print(f"You will have to interchange at {interlst[0]}")
             print(f"You shall reach your destination by {newtime//60}:0{newtime%60}")
@@ -440,9 +577,20 @@ else:
             print(f"You shall reach your destination by {newtime//60}:{newtime%60}")
     
     if len(interlst) == 2:    #to get time for 2 interchange
+        n = (timern - 360)%peakhours()
         
+        delay,bluetype = incomingMetro(dictalllines[f"{toreachline}line"]["Approx_time_btw_stations"],findindex(toreachline,toreachstation))
+        c = delay[n]
+        if stationindex < findindex(line,interlst[0]):
+            delay = c[0]
+        else:
+            delay = c[1]
+        if delay>=n:
+            j = delay-n                #if we reach and interchange, before next metro comes, 
+        else:
+            j = peakhours()+delay -n
         g = samelinetime(findindex(line,station),findindex(line,interlst[0]),line)
-        newtime = timern + g
+        newtime = timern + g+j
         if newtime > 1380:
             print("Sorry, with the time you plan to depart, you cannot reach your destination as metro service stops at 23:00")
             exit()
@@ -456,6 +604,12 @@ else:
         inter2 =lst5[0]
         dict4 = dictalllines[f"{inter2}line"]
         delay,bluetype = incomingMetro(dictalllines[f"{inter2}line"]["Approx_time_btw_stations"],findindex(lst5[0],interlst[0]))
+        n = (timern - 360)%peakhours()
+        c = delay[n]
+        if findindex(inter2,interlst[0]) < findindex(inter2,interlst[1]):
+            delay = c[0]
+        else:
+            delay = c[1]
         if delay>=n:
             j = delay-n
         else:
@@ -476,6 +630,12 @@ else:
         inter2 =lst5[0]                
         dict4 = dictalllines[f"{toreachline}line"]
         delay,bluetype = incomingMetro(dictalllines[f"{toreachline}line"]["Approx_time_btw_stations"],findindex(toreachline,interlst[1]))
+        n = (timern - 360)%peakhours()
+        c = delay[n]
+        if findindex(toreachline,interlst[1]) < finalstsindex:
+            delay = c[0]
+        else:
+            delay = c[1]
         if delay>=n:
             j = delay-n
         else:
@@ -498,9 +658,20 @@ else:
     
     #to get time for 3 interchange
     if len(interlst) == 3:    
+        n = (timern - 360)%peakhours()
         
+        delay,bluetype = incomingMetro(dictalllines[f"{toreachline}line"]["Approx_time_btw_stations"],findindex(toreachline,toreachstation))
+        c = delay[n]
+        if stationindex < findindex(line,interlst[0]):
+            delay = c[0]
+        else:
+            delay = c[1]
+        if delay>=n:
+            j = delay-n                #if we reach and interchange, before next metro comes, 
+        else:
+            j = peakhours()+delay -n
         g = samelinetime(findindex(line,station),findindex(line,interlst[0]),line)
-        newtime = timern + g
+        newtime = timern + g+j
         if newtime > 1380:
             print("Sorry, with the time you plan to depart, you cannot reach your destination as metro service stops at 23:00")
             exit()
@@ -514,6 +685,12 @@ else:
         inter2 =lst5[0]
         dict4 = dictalllines[f"{inter2}line"]
         delay,bluetype = incomingMetro(dictalllines[f"{inter2}line"]["Approx_time_btw_stations"],findindex(lst5[0],interlst[0]))
+        n = (newtime - 360)%peakhours()
+        c = delay[n]
+        if findindex(inter2,interlst[0]) < findindex(inter2,interlst[1]):
+            delay = c[0]
+        else:
+            delay = c[1]
         if delay>=n:
             j = delay-n
         else:
@@ -533,7 +710,13 @@ else:
         lst5.remove(inter2)      
         inter2 =lst5[0]                
         dict4 = dictalllines[f"{inter2}line"]
-        delay,bluetype = incomingMetro(dictalllines[f"{inter2}line"]["Approx_time_btw_stations"],findindex(toreachline,interlst[2]))
+        delay,bluetype = incomingMetro(dictalllines[f"{inter2}line"]["Approx_time_btw_stations"],findindex(inter2,interlst[1]))
+        n = (newtime - 360)%peakhours()
+        c = delay[n]
+        if findindex(inter2,interlst[1]) < findindex(inter2,interlst[2]):
+            delay = c[0]
+        else:
+            delay = c[1]
         if delay>=n:
             j = delay-n
         else:
@@ -549,11 +732,17 @@ else:
             print("Sorry, with the time you plan to depart, you cannot reach your destination as metro service stops at 23:00")
             exit()
         n = (newtime - 360)%peakhours()
-        lst5 = list(interchange[interlst[2]])   
+        lst5 = list(interchange[interlst[2]])
         lst5.remove(inter2)      
         inter2 =lst5[0]                
         dict4 = dictalllines[f"{toreachline}line"]
         delay,bluetype = incomingMetro(dictalllines[f"{toreachline}line"]["Approx_time_btw_stations"],findindex(toreachline,interlst[2]))
+        n = (newtime - 360)%peakhours()
+        c = delay[n]
+        if findindex(toreachline,interlst[2]) < finalstsindex:
+            delay = c[0]
+        else:
+            delay = c[1]
         if delay>=n:
             j = delay-n
         else:
