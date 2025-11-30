@@ -1,0 +1,36 @@
+.a{
+    display: flex;
+    justify-content: space-between;
+    
+    width: 560px;
+    padding-left: 150px;
+    padding-right: 100px;
+}
+nav{
+    color: white;
+    align-content: center;
+    width: 100%;
+    position: fixed;
+    background-color: black;
+    margin-top: 0;
+}
+h1{
+    text-align: center;
+    color: yellow;
+}
+.a:hover{
+    background-color: rgb(205, 204, 204);
+    transition: background-color 0.5s ease;
+}
+.imgdiv{
+    margin-left: 25px;
+    width: 560px;
+    padding-left: 200px;
+}
+.imgdiv:hover{
+    background-color: rgb(205, 204, 204);
+    transition: background-color 0.5s ease;
+}
+table, td {
+  border: 2px solid white;
+}

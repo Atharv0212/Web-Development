@@ -1,0 +1,89 @@
+body{
+    background-color: #FFFDE7;
+    padding-left: 0%;
+    padding-top: 0%;
+    
+}
+.nav{
+    display: flex;
+    justify-content: space-between;
+    height: 40px;
+    padding-top: 20px;
+    padding-left: 20px;
+    padding-right: 20px;
+    background-color: #FFEFCB;
+    border-radius: 10px;
+    position: fixed;
+    width: 1220px;
+}
+.nav-menu{
+    display: flex;
+    justify-content: space-between;
+}
+.nav-link{
+    margin-left: 20px;
+    font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+    text-decoration: none;
+    color: orange;
+    font-weight: 600;
+    transition: color 0.3s ease;
+}
+.grammy{
+    font-size: 40px;
+    font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;    
+}
+.Weeknd{
+    font-size: 50px;
+}
+.adj{
+    font-size: 30px;
+}
+.nav-brand{
+    font-size: 20px;
+    font-weight: 600;
+    font-style: italic;
+    font-family: Arial, Helvetica, sans-serif;
+}
+.weekndimg{
+    width: 510px;
+    margin-top: 60px;
+    padding: 20px;
+    border-radius: 20px;
+}
+.into{
+    background-color: #FFFCC7;
+    border-radius: 10px;
+    width: 100%;
+    margin-top: 60px;
+}
+.about{
+    width: 1250px;
+    display: flex;
+    justify-content: center;
+    font-size: 40px;
+    background-color: #f6e3ba;
+}
+.about-content{
+    font-size: 20px;
+    font-weight: 50;
+    margin-left: 50px;
+    margin-right: 50px;
+    border-radius: 20px;
+    background-color: #fffcc7;
+    padding: 30px;
+}
+.albums{
+    display: flex;
+    justify-content: space-between;
+}
+.album{
+    margin: 30px;
+    background-color: beige;
+    padding: 20px;
+    padding-right: 10px;
+    border-radius: 30px;
+}
+.img{
+    border-radius: 30px;
+    margin-left: 25px;
+}
