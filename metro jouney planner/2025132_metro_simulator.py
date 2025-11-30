@@ -1,8 +1,4 @@
 #functions
-def togetwhichdelay(time,fromsts,tosts):
-    x = time%peakhours()
-    
-
 def shortestRouteInterchanges(startline,endline):
     '''
     return interchange list if shortest route / shortest time is required
@@ -547,6 +543,11 @@ else:
             j = peakhours()+delay -n
         g = samelinetime(findindex(line,station),findindex(line,interlst[0]),line)
         newtime = timern + g +j
+        if len(str(newtime%60)) == 1:
+            print(f"You shall reach at {interlst[0]} by {newtime//60}:0{newtime%60}")
+        else:
+            print(f"You shall reach at {interlst[0]} by {newtime//60}:{newtime%60}")
+        print(f"Change for {toreachline}line")
         if newtime > 1380:
             print("Sorry, with the time you plan to depart, you cannot reach your destination as metro service stops at 23:00")
             exit()
@@ -591,6 +592,7 @@ else:
             j = peakhours()+delay -n
         g = samelinetime(findindex(line,station),findindex(line,interlst[0]),line)
         newtime = timern + g+j
+        
         if newtime > 1380:
             print("Sorry, with the time you plan to depart, you cannot reach your destination as metro service stops at 23:00")
             exit()
@@ -602,6 +604,11 @@ else:
         if line == 'blueb' and interlst[0] != 'Yamuna Bank':
             lst5.remove('bluea')
         inter2 =lst5[0]
+        if len(str(newtime%60)) == 1:
+            print(f"You shall reach at {interlst[0]} by {newtime//60}:0{newtime%60}")
+        else:
+            print(f"You shall reach at {interlst[0]} by {newtime//60}:{newtime%60}")
+        print(f"Change for {inter2}line")
         dict4 = dictalllines[f"{inter2}line"]
         delay,bluetype = incomingMetro(dictalllines[f"{inter2}line"]["Approx_time_btw_stations"],findindex(lst5[0],interlst[0]))
         n = (timern - 360)%peakhours()
@@ -628,6 +635,11 @@ else:
         lst5 = list(interchange[interlst[1]])   
         lst5.remove(inter2)      
         inter2 =lst5[0]                
+        if len(str(newtime%60)) == 1:
+            print(f"You shall reach at {interlst[1]} by {newtime//60}:0{newtime%60}")
+        else:
+            print(f"You shall reach at {interlst[1]} by {newtime//60}:{newtime%60}")
+        print(f"Change for {inter2}line")
         dict4 = dictalllines[f"{toreachline}line"]
         delay,bluetype = incomingMetro(dictalllines[f"{toreachline}line"]["Approx_time_btw_stations"],findindex(toreachline,interlst[1]))
         n = (timern - 360)%peakhours()
@@ -671,6 +683,7 @@ else:
         else:
             j = peakhours()+delay -n
         g = samelinetime(findindex(line,station),findindex(line,interlst[0]),line)
+        
         newtime = timern + g+j
         if newtime > 1380:
             print("Sorry, with the time you plan to depart, you cannot reach your destination as metro service stops at 23:00")
@@ -683,6 +696,11 @@ else:
         if line == 'blueb' and interlst[0] != 'Yamuna Bank':
             lst5.remove('bluea')
         inter2 =lst5[0]
+        if len(str(newtime%60)) == 1:
+            print(f"You shall reach at {interlst[0]} by {newtime//60}:0{newtime%60}")
+        else:
+            print(f"You shall reach at {interlst[0]} by {newtime//60}:{newtime%60}")
+        print(f"Change for {inter2}line")
         dict4 = dictalllines[f"{inter2}line"]
         delay,bluetype = incomingMetro(dictalllines[f"{inter2}line"]["Approx_time_btw_stations"],findindex(lst5[0],interlst[0]))
         n = (newtime - 360)%peakhours()
@@ -709,6 +727,11 @@ else:
         lst5 = list(interchange[interlst[1]])   
         lst5.remove(inter2)      
         inter2 =lst5[0]                
+        if len(str(newtime%60)) == 1:
+            print(f"You shall reach at {interlst[1]} by {newtime//60}:0{newtime%60}")
+        else:
+            print(f"You shall reach at {interlst[1]} by {newtime//60}:{newtime%60}")
+        print(f"Change for {inter2}line")
         dict4 = dictalllines[f"{inter2}line"]
         delay,bluetype = incomingMetro(dictalllines[f"{inter2}line"]["Approx_time_btw_stations"],findindex(inter2,interlst[1]))
         n = (newtime - 360)%peakhours()
@@ -735,6 +758,11 @@ else:
         lst5 = list(interchange[interlst[2]])
         lst5.remove(inter2)      
         inter2 =lst5[0]                
+        if len(str(newtime%60)) == 1:
+            print(f"You shall reach at {interlst[2]} by {newtime//60}:0{newtime%60}")
+        else:
+            print(f"You shall reach at {interlst[2]} by {newtime//60}:{newtime%60}")
+        print(f"Change for {toreachline}line")
         dict4 = dictalllines[f"{toreachline}line"]
         delay,bluetype = incomingMetro(dictalllines[f"{toreachline}line"]["Approx_time_btw_stations"],findindex(toreachline,interlst[2]))
         n = (newtime - 360)%peakhours()
