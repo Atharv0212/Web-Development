@@ -35,10 +35,10 @@ body {
 
 .layer_hand{
     position: absolute;
-    width: 100px; 
-    top: 30%; 
-    left: 75%; 
-    transform-origin: 30px 400px; 
+    width: 230px; 
+    top: -4%; 
+    left: 68%; 
+    transform-origin: 30px 370px; 
 
     animation: rotateHand linear;
     animation-timeline: view();
