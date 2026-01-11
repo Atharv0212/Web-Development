@@ -15,6 +15,13 @@ body {
   min-height: 200vh; 
 }
 
+.text{
+  position: absolute;
+  width: 500px;
+  top: 30%;
+  left: 7%;
+}
+
 .spacing {
     height: 100vh;
     display: flex;
@@ -31,22 +38,42 @@ body {
 .cash_gold{
   position: absolute;
   width: 300px; 
-  top: 30%; 
+  top: 0%; 
   left: 70%;
   animation: powerUp linear;
     animation-timeline: view();
-    animation-range: entry 0% cover 50%; 
+    animation-range: entry 0% cover 100%; 
+}
+
+@keyframes move {
+    from {
+        transform: translateX(0px);
+    }
+    to {
+        transform: translateX(-200px);
+        
+    }
+}
+
+.blimp{
+  position: absolute;
+  width: 300px; 
+  top: -10%; 
+  left: 30%;
+  animation: move linear;
+    animation-timeline: view();
+    animation-range: entry 0% cover 100%; 
 }
 
 
 @keyframes powerUp {
     from {
         transform: translateY(0px);
-        filter: drop-shadow(0 0 0px rgba(55, 255, 0, 0)); /* Transparent Blue */
+        filter: drop-shadow(0 0 0px rgba(9, 255, 0, 0.3)); 
     }
     to {
-        transform: translateY(-50px);
-        filter: drop-shadow(0 0 25px rgba(9, 255, 0, 0.84)); 
+        transform: translateY(100px);
+        filter: drop-shadow(0 0 25px rgba(9, 255, 0, 1)); 
     }
 }
 
@@ -58,13 +85,14 @@ body {
 .layer_hand{
     position: absolute;
     width: 230px; 
-    top: -4%; 
+    top: 0%; 
     left: 68%; 
     transform-origin: 30px 370px; 
 
     animation: rotateHand linear;
     animation-timeline: view();
-    animation-range: entry 0% cover 100%; 
+    animation-range: entry 0% cover 100%;
+    animation-fill-mode: both; 
 }
 
 
