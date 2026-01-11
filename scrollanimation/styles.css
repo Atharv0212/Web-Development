@@ -28,6 +28,28 @@ body {
     margin: 0 auto;     
 }
 
+.cash_gold{
+  position: absolute;
+  width: 300px; 
+  top: 30%; 
+  left: 70%;
+  animation: powerUp linear;
+    animation-timeline: view();
+    animation-range: entry 0% cover 50%; 
+}
+
+
+@keyframes powerUp {
+    from {
+        transform: translateY(0px);
+        filter: drop-shadow(0 0 0px rgba(55, 255, 0, 0)); /* Transparent Blue */
+    }
+    to {
+        transform: translateY(-50px);
+        filter: drop-shadow(0 0 25px rgba(9, 255, 0, 0.84)); 
+    }
+}
+
 .layer_body{
   width: 100%;
   display: block;
