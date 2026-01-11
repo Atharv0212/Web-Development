@@ -30,6 +30,10 @@ body {
     font-family: sans-serif;
 }
 
+.h1{
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+}
+
 .character {
     position: relative;      
     margin: 0 auto;     
