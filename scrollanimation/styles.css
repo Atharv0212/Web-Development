@@ -1,20 +1,56 @@
+@keyframes rotateHand {
+    from{
+        transform: rotate(0deg);
+    }
+    to{
+        transform: rotate(30deg);
+    }
+}
+
 body {
-  margin: 0;
   padding: 0;
-  background: #222;
+  margin: 0;
+  background: #111;
+  color: white;
+  min-height: 200vh; 
 }
 
-.berlin-container {
-  position: fixed; 
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%); 
-  height: 600px;
+.spacing {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: sans-serif;
 }
 
-.hand {
-  position: absolute;
-  width: 70px;
-  top: 0px;
-  left: 278px;
+.character {
+    position: relative;      
+    margin: 0 auto;     
 }
+
+.layer_body{
+  width: 100%;
+  display: block;
+}
+
+.layer_hand{
+    position: absolute;
+    width: 100px; 
+    top: 30%; 
+    left: 75%; 
+    transform-origin: 30px 400px; 
+
+    animation: rotateHand linear;
+    animation-timeline: view();
+    animation-range: entry 0% cover 100%; 
+}
+
+
+
+
+
+
+
+
+
+
