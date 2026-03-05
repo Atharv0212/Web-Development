@@ -15,18 +15,18 @@ let challengePokemon;
 let Stat_challenge;
 Pokecoins.textContent = coins;
 
-function add_ToPokedex(name_poke) {
+function add_ToPokedex(name_poke){
     pokelist.push(name_poke);
     localStorage.setItem('pokedex', JSON.stringify(pokelist));
 }
-function releasepokemon(name) {
+function releasepokemon(name){
   let i= pokelist.findIndex(poke => poke.name === name);
   pokelist.splice(i, 1);
   localStorage.setItem('pokedex', JSON.stringify(pokelist));
   
 }
 
-function loadPokedex() {
+function loadPokedex(){
   const savedPokedex = localStorage.getItem('pokedex');
   
   if (savedPokedex) {
